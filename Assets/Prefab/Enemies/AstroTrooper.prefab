@@ -39,6 +39,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7149501541657681276
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -57,6 +58,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
@@ -78,9 +81,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -6941175926300572260, guid: 98819ceba6bb8e043bc423fe847fd673, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -90,7 +95,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!61 &5794074480171610880
 BoxCollider2D:
@@ -178,20 +182,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TrooperAnimator: {fileID: 0}
-  maxHealth: 130
+  maxHealth: 170
   scoreValue: 250
   bulletPrefab: {fileID: 4536164769012720496, guid: 5d51fb80511e0b1419eb4d8d25fa2946, type: 3}
-  moveSpeed: 25
-  bulletSpeed: 35
-  fireRate: 1
+  shieldDamage: 10
+  moveSpeed: 50
+  bulletSpeed: 45
+  fireRate: 0.9
   attackRange: 60
-  WaitTime: 2
+  WaitTime: 0.5
   spriteToRotate: {fileID: 1720103089067065782}
   IsShooting: 0
   dashRange: 29.5
   dashSpeed: 70
   dashDuration: 0.55
+  dashWindup: 0.35
   dashCooldown: 0.7
+  dashDamage: 60
+  dashKnockbackForce: 200
+  dashAsteroidDamage: 100
+  dashAsteroidSplitMultiplier: 0.5
+  avoidanceDistance: 8
+  avoidanceRadius: 15
+  avoidanceStrength: 12
+  preferredDistance: 4
+  preferredMargin: 0.5
+  approachSpeedPerUnit: 1.5
+  maxApproachSpeed: 8
+  minApproachSpeed: 2
+  fleeSpeedPerUnit: 3
+  minFleeSpeed: 2
+  shootTime: 6
+  maxCharges: 3
+  chargeCooldown: 1.5
+  retreatSpeed: 16
+  retreatDuration: 0.5
+  retreatCooldown: 1
 --- !u!114 &-7509959033511319497
 MonoBehaviour:
   m_ObjectHideFlags: 0

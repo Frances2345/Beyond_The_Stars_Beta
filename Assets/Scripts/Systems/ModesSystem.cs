@@ -16,8 +16,8 @@ public class ModesSystem : MonoBehaviour
 
     public void Rush()
     {
-        Debug.Log("proximamente");
-        SceneManager.LoadScene("Rush");
+        Debug.Log("go!");
+        SceneManager.LoadScene("Infinito Mode");
     }
 
     public void Titan()
