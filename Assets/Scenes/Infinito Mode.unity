@@ -2966,7 +2966,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 6.0999756, y: 3.1019287}
+  m_AnchoredPosition: {x: 6.1000977, y: 3.1019287}
   m_SizeDelta: {x: 123.856, y: 117.824}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &388760868
@@ -3462,7 +3462,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.098285586, y: -2.178499, z: -10}
+  m_LocalPosition: {x: -0.08191386, y: -2.178499, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5083,14 +5083,14 @@ MonoBehaviour:
   chunkEdgePadding: 6
   spawnCheckInterval: 0.5
   maxActiveAsteroids: 140
-  activateDistance: 130
-  deactivateDistance: 165
-  destroyDistance: 400
   offscreenMargin: 8
+  activationMargin: 12
+  deactivationMargin: 64
+  destroyDistance: 400
   manageInterval: 0.5
   cullEnemies: 1
   maxEnemies: 45
-  despawnDistance: 120
+  enemyDespawnMargin: 60
 --- !u!1 &946009374
 GameObject:
   m_ObjectHideFlags: 0
@@ -6136,7 +6136,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -17.000122, y: -50.00006}
+  m_AnchoredPosition: {x: -17, y: -50}
   m_SizeDelta: {x: 568.3597, y: 87.677}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1109381940
@@ -8314,7 +8314,7 @@ Transform:
   m_GameObject: {fileID: 1553450951}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.098285586, y: -2.178499, z: -10}
+  m_LocalPosition: {x: -0.08191386, y: -2.178499, z: -10}
   m_LocalScale: {x: 1, y: 1.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8783,7 +8783,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 9.597778, y: -10.4470215}
+  m_AnchoredPosition: {x: 9.597656, y: -10.4470215}
   m_SizeDelta: {x: 152.668, y: 156.811}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1645585756
@@ -9763,13 +9763,13 @@ MonoBehaviour:
   jugador: {fileID: 1738022905}
   distanciaExtra: 4
   astroTrooperPrefab: {fileID: 766191529}
-  astroTrooperCooldown: 5
+  astroTrooperCooldown: 4
   astroTrooperTimer: 0
   AstroSpecialistPrefab: {fileID: 354262715}
-  AstroSpecialistCooldown: 16
+  AstroSpecialistCooldown: 9
   AstroSpecialistTimer: 0
   AstroStriderPrefab: {fileID: 736978574}
-  AstroStriderCooldown: 33
+  AstroStriderCooldown: 20
   AstroStriderTimer: 0
 --- !u!114 &1738022909
 MonoBehaviour:

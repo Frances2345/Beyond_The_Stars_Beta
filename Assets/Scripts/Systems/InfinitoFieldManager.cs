@@ -14,19 +14,19 @@ public class InfinitoFieldManager : MonoBehaviour
     public int maxAsteroidsPerChunk = 6;
     public float chunkEdgePadding = 6f;
     public float spawnCheckInterval = 0.5f;
-    public int maxActiveAsteroids = 140;
+    public int maxActiveAsteroids = 220;
 
-    [Header("Activacion por distancia")]
-    public float activateDistance = 130f;
-    public float deactivateDistance = 165f;
-    public float destroyDistance = 400f;
+    [Header("Activacion por vista de camara")]
     public float offscreenMargin = 8f;
+    public float activationMargin = 12f;
+    public float deactivationMargin = 64f;
+    public float destroyDistance = 400f;
     public float manageInterval = 0.5f;
 
     [Header("Enemigos")]
     public bool cullEnemies = true;
     public int maxEnemies = 45;
-    public float despawnDistance = 120f;
+    public float enemyDespawnMargin = 60f;
 
     private readonly HashSet<Vector2Int> generatedChunks = new HashSet<Vector2Int>();
     private readonly List<GameObject> spawnTemplates = new List<GameObject>();
@@ -34,6 +34,8 @@ public class InfinitoFieldManager : MonoBehaviour
     private float spawnTimer;
     private float manageTimer;
     private Camera cam;
+    private float lastOrthoSize = -1f;
+    private float lastAspect = -1f;
 
     void Awake()
     {
@@ -109,7 +111,23 @@ public class InfinitoFieldManager : MonoBehaviour
     void Update()
     {
         if (player == null) return;
-        if (cam == null) cam = Camera.main;
+        if (cam == null)
+        {
+            cam = Camera.main;
+            if (cam == null) return;
+        }
+
+        bool zoomChanged = Mathf.Abs(cam.orthographicSize - lastOrthoSize) > 0.01f ||
+                           Mathf.Abs(cam.aspect - lastAspect) > 0.001f;
+
+        if (zoomChanged)
+        {
+            lastOrthoSize = cam.orthographicSize;
+            lastAspect = cam.aspect;
+
+            spawnTimer = spawnCheckInterval;
+            ManageAsteroids();
+        }
 
         spawnTimer += Time.deltaTime;
         if (spawnTimer >= spawnCheckInterval)
@@ -127,11 +145,11 @@ public class InfinitoFieldManager : MonoBehaviour
         }
     }
 
-    Vector2Int PlayerChunk()
+    Vector2Int WorldToChunk(Vector2 position)
     {
         return new Vector2Int(
-            Mathf.FloorToInt(player.position.x / chunkSize),
-            Mathf.FloorToInt(player.position.y / chunkSize));
+            Mathf.FloorToInt(position.x / chunkSize),
+            Mathf.FloorToInt(position.y / chunkSize));
     }
 
     Rect GetChunkRect(Vector2Int cell)
@@ -145,27 +163,38 @@ public class InfinitoFieldManager : MonoBehaviour
             chunkSize);
     }
 
+    Rect GetViewRect(float margin)
+    {
+        if (cam == null) return new Rect(0f, 0f, 0f, 0f);
+
+        float halfHeight = cam.orthographicSize + margin;
+        float halfWidth = cam.aspect * cam.orthographicSize + margin;
+        Vector3 c = cam.transform.position;
+        return new Rect(c.x - halfWidth, c.y - halfHeight, halfWidth * 2f, halfHeight * 2f);
+    }
+
     Rect GetCameraRect()
     {
-        float halfHeight = cam.orthographicSize;
-        float halfWidth = cam.aspect * halfHeight;
-        Vector3 c = cam.transform.position;
-        float w = halfWidth + offscreenMargin;
-        float h = halfHeight + offscreenMargin;
-        return new Rect(c.x - w, c.y - h, w * 2f, h * 2f);
+        return GetViewRect(offscreenMargin);
     }
 
     void GenerateChunks()
     {
         if (spawnTemplates.Count == 0 || cam == null) return;
-        if (CountActiveAsteroids() >= maxActiveAsteroids) return;
 
-        Vector2Int pc = PlayerChunk();
+        int active = CountActiveAsteroids();
+        if (active >= maxActiveAsteroids) return;
+
         Rect cameraRect = GetCameraRect();
+        Vector2 center = cameraRect.center;
+        Vector2Int pc = WorldToChunk(center);
 
-        for (int x = -spawnRadiusChunks; x <= spawnRadiusChunks; x++)
+        int extraX = Mathf.CeilToInt((cameraRect.width * 0.5f) / chunkSize) + spawnRadiusChunks;
+        int extraY = Mathf.CeilToInt((cameraRect.height * 0.5f) / chunkSize) + spawnRadiusChunks;
+
+        for (int x = -extraX; x <= extraX; x++)
         {
-            for (int y = -spawnRadiusChunks; y <= spawnRadiusChunks; y++)
+            for (int y = -extraY; y <= extraY; y++)
             {
                 Vector2Int cell = new Vector2Int(pc.x + x, pc.y + y);
                 if (generatedChunks.Contains(cell)) continue;
@@ -173,12 +202,13 @@ public class InfinitoFieldManager : MonoBehaviour
                 Rect chunkRect = GetChunkRect(cell);
                 if (chunkRect.Overlaps(cameraRect)) continue;
 
-                GenerateChunk(cell, chunkRect);
+                active += GenerateChunk(cell, chunkRect);
+                if (active >= maxActiveAsteroids) return;
             }
         }
     }
 
-    void GenerateChunk(Vector2Int cell, Rect chunkRect)
+    int GenerateChunk(Vector2Int cell, Rect chunkRect)
     {
         int count = Random.Range(minAsteroidsPerChunk, maxAsteroidsPerChunk + 1);
 
@@ -198,6 +228,7 @@ public class InfinitoFieldManager : MonoBehaviour
         }
 
         generatedChunks.Add(cell);
+        return count;
     }
 
     int CountActiveAsteroids()
@@ -208,25 +239,30 @@ public class InfinitoFieldManager : MonoBehaviour
     void ManageAsteroids()
     {
         Asteroids[] asteroids = FindObjectsByType<Asteroids>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        Vector3 playerPos = player.position;
+        if (asteroids.Length == 0) return;
+
+        Vector2 playerPos = player.position;
+        Rect visible = GetViewRect(activationMargin);
+        Rect trailing = GetViewRect(deactivationMargin);
 
         foreach (Asteroids a in asteroids)
         {
             if (a == null) continue;
             if (templateSet.Contains(a.gameObject)) continue;
 
-            float distance = Vector2.Distance(a.transform.position, playerPos);
+            Vector2 pos = a.transform.position;
+            float distance = Vector2.Distance(pos, playerPos);
             bool isActive = a.gameObject.activeSelf;
 
-            if (destroyDistance > 0f && distance > destroyDistance)
+            if (destroyDistance > 0f && distance > destroyDistance && !trailing.Contains(pos))
             {
                 Destroy(a.gameObject);
             }
-            else if (isActive && distance > deactivateDistance)
+            else if (isActive && !trailing.Contains(pos))
             {
                 a.gameObject.SetActive(false);
             }
-            else if (!isActive && distance < activateDistance)
+            else if (!isActive && visible.Contains(pos))
             {
                 a.gameObject.SetActive(true);
             }
@@ -235,11 +271,13 @@ public class InfinitoFieldManager : MonoBehaviour
 
     void CullEnemies()
     {
+        Rect keep = GetViewRect(enemyDespawnMargin);
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject e in enemies)
         {
             if (e == null) continue;
-            if (Vector2.Distance(e.transform.position, player.position) > despawnDistance)
+            Vector2 pos = e.transform.position;
+            if (!keep.Contains(pos))
             {
                 Destroy(e);
             }
