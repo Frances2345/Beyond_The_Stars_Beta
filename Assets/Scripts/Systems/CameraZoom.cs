@@ -42,6 +42,11 @@ public class CameraZoom : MonoBehaviour
             targetSize = currentSize;
         }
 
+        if (cineCamera.Follow == null && Player1.Instance != null)
+        {
+            cineCamera.Follow = Player1.Instance.transform;
+        }
+
         float scroll = Input.mouseScrollDelta.y * scrollSensitivity;
         if (Mathf.Abs(scroll) > 0.01f)
         {

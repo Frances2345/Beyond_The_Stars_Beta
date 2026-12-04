@@ -183,7 +183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TrooperAnimator: {fileID: 0}
   maxHealth: 170
-  scoreValue: 250
+  scoreValue: 1
   bulletPrefab: {fileID: 4536164769012720496, guid: 5d51fb80511e0b1419eb4d8d25fa2946, type: 3}
   shieldDamage: 10
   moveSpeed: 50

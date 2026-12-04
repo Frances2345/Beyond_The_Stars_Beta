@@ -16,7 +16,16 @@ public class ScoreUI : MonoBehaviour
 
     private void UpdateScoreText(int newScore)
     {
-        scoreText.text = " " + newScore.ToString();
+        scoreText.text = GetThreatLevel(newScore);
+    }
+
+    private static string GetThreatLevel(int score)
+    {
+        if (score >= 100) return "Alto";
+        if (score >= 60) return "Medio";
+        if (score >= 30) return "Medio bajo";
+        if (score >= 15) return "Bajo";
+        return "Muy bajo";
     }
 
     public void OnDestroy()

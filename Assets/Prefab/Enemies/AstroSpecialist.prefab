@@ -111,7 +111,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AstroSpecialistAnimator: {fileID: 0}
   maxHealth: 350
-  scoreValue: 100
+  scoreValue: 4
   player: {fileID: 0}
   moveSpeed: 25
   initialWaitTime: 0.1

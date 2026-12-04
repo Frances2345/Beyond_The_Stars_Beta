@@ -1,0 +1,163 @@
+using UnityEngine;
+
+[DefaultExecutionOrder(-1000)]
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance { get; private set; }
+
+    [Header("Jugador")]
+    public GameObject playerPrefab;
+    public Transform playerSpawnPoint;
+    public Vector3 playerSpawnPosition = Vector3.zero;
+    public bool spawnPlayerOnStart = true;
+
+    [Header("Enemigos")]
+    [Tooltip("Distancia extra fuera de la camara donde aparecen los enemigos.")]
+    public float distanciaExtra = 2f;
+
+    public GameObject astroTrooperPrefab;
+    public float astroTrooperCooldown = 5f;
+
+    public GameObject astroSpecialistPrefab;
+    public float astroSpecialistCooldown = 7f;
+
+    public GameObject astroStriderPrefab;
+    public float astroStriderCooldown = 10f;
+
+    private float astroTrooperTimer;
+    private float astroSpecialistTimer;
+    private float astroStriderTimer;
+    private Transform player;
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+        if (spawnPlayerOnStart)
+        {
+            SpawnPlayer();
+        }
+
+        PrepareSpawnTemplates();
+    }
+
+    private void PrepareSpawnTemplates()
+    {
+        DisableTemplate(astroTrooperPrefab);
+        DisableTemplate(astroSpecialistPrefab);
+        DisableTemplate(astroStriderPrefab);
+    }
+
+    private void DisableTemplate(GameObject template)
+    {
+        if (template != null && template.scene.IsValid())
+        {
+            template.SetActive(false);
+        }
+    }
+
+    void Start()
+    {
+        if (player == null && Player1.Instance != null)
+        {
+            player = Player1.Instance.transform;
+        }
+    }
+
+    private void SpawnPlayer()
+    {
+        Player1 existing = FindFirstObjectByType<Player1>();
+        if (existing != null)
+        {
+            player = existing.transform;
+            return;
+        }
+
+        if (playerPrefab == null)
+        {
+            Debug.LogWarning("GameManager: no hay playerPrefab asignado.");
+            return;
+        }
+
+        Vector3 spawnPos = playerSpawnPoint != null ? playerSpawnPoint.position : playerSpawnPosition;
+        GameObject clone = Instantiate(playerPrefab, spawnPos, Quaternion.identity);
+        clone.name = "Player";
+        player = clone.transform;
+    }
+
+    void Update()
+    {
+        if (Time.timeScale <= 0f) return;
+
+        if (player == null)
+        {
+            if (Player1.Instance != null)
+            {
+                player = Player1.Instance.transform;
+            }
+
+            if (player == null) return;
+        }
+
+        SpawnByTimer(ref astroTrooperTimer, astroTrooperCooldown, astroTrooperPrefab);
+        SpawnByTimer(ref astroSpecialistTimer, astroSpecialistCooldown, astroSpecialistPrefab);
+        SpawnByTimer(ref astroStriderTimer, astroStriderCooldown, astroStriderPrefab);
+    }
+
+    private void SpawnByTimer(ref float timer, float cooldown, GameObject enemyPrefab)
+    {
+        if (enemyPrefab == null || cooldown <= 0f)
+        {
+            timer = 0f;
+            return;
+        }
+
+        timer += Time.deltaTime;
+        if (timer < cooldown) return;
+
+        timer = 0f;
+        SpawnEnemy(enemyPrefab);
+    }
+
+    private void SpawnEnemy(GameObject enemyPrefab)
+    {
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
+        float halfHeight = cam.orthographicSize;
+        float halfWidth = cam.aspect * halfHeight;
+        Vector3 camCenter = cam.transform.position;
+
+        float xMin = camCenter.x - halfWidth - distanciaExtra;
+        float xMax = camCenter.x + halfWidth + distanciaExtra;
+        float yMin = camCenter.y - halfHeight - distanciaExtra;
+        float yMax = camCenter.y + halfHeight + distanciaExtra;
+
+        Vector3 spawnPos;
+        switch (Random.Range(0, 4))
+        {
+            case 0:
+                spawnPos = new Vector3(xMin, Random.Range(yMin, yMax), 0f);
+                break;
+            case 1:
+                spawnPos = new Vector3(xMax, Random.Range(yMin, yMax), 0f);
+                break;
+            case 2:
+                spawnPos = new Vector3(Random.Range(xMin, xMax), yMin, 0f);
+                break;
+            default:
+                spawnPos = new Vector3(Random.Range(xMin, xMax), yMax, 0f);
+                break;
+        }
+
+        GameObject clone = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+        clone.SetActive(true);
+        Debug.Log("Ha llegado un " + enemyPrefab.name + " .");
+    }
+}

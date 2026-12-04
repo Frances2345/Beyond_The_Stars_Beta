@@ -7,6 +7,11 @@ public class LookAtPlayerSpecialist : MonoBehaviour
 
     void Update()
     {
+        if (player == null && Player1.Instance != null)
+        {
+            player = Player1.Instance.transform;
+        }
+
         if (sprite == null || player == null) return;
 
         Vector2 dir = player.position - sprite.position;
