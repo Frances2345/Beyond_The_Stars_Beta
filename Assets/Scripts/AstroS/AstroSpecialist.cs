@@ -61,6 +61,7 @@ public class AstroSpecialist : MonoBehaviour, IDamageable
     private bool isSoundActive = false;
 
     private Vector2 dashDirection;
+    private readonly Collider2D[] avoidBuffer = new Collider2D[32];
 
     public bool IsCharging = false; // ya no se usa realmente
 
@@ -214,9 +215,10 @@ public class AstroSpecialist : MonoBehaviour, IDamageable
     {
         if (dashAsteroidBreakRadius <= 0f) return;
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, dashAsteroidBreakRadius);
-        foreach (Collider2D hit in hits)
+        int count = Physics2D.OverlapCircle(transform.position, dashAsteroidBreakRadius, ContactFilter2D.noFilter, avoidBuffer);
+        for (int i = 0; i < count; i++)
         {
+            Collider2D hit = avoidBuffer[i];
             if (hit == null) continue;
 
             IDashBreakable breakable = hit.GetComponent<IDashBreakable>();
@@ -328,9 +330,10 @@ public class AstroSpecialist : MonoBehaviour, IDamageable
         Vector2 offset = Vector2.zero;
         int count = 0;
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, avoidanceRadius);
-        foreach (Collider2D hit in hits)
+        int hitsCount = Physics2D.OverlapCircle(transform.position, avoidanceRadius, ContactFilter2D.noFilter, avoidBuffer);
+        for (int i = 0; i < hitsCount; i++)
         {
+            Collider2D hit = avoidBuffer[i];
             if (hit == null || !hit.CompareTag("Asteroid")) continue;
 
             Vector2 away = (Vector2)transform.position - (Vector2)hit.transform.position;

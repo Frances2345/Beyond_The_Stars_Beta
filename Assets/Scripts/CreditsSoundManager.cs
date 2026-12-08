@@ -20,7 +20,7 @@ public class CreditsSoundManager : MonoBehaviour
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSource.loop = true;
         musicSource.playOnAwake = false;
-        musicSource.volume = 0.8f;
+        musicSource.volume = 0.6f;
     }
 
     private void Start()

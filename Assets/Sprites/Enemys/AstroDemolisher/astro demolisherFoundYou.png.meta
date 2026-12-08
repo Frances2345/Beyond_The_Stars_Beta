@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: ca76d6eb04149874ca6c0435e0ddaa1a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2797896808719417190
+    second: astro demolisherFoundYou_0
+  - first:
+      213: 3544416960865797932
+    second: astro demolisherFoundYou_1
+  - first:
+      213: -5070148265741467597
+    second: astro demolisherFoundYou_2
+  - first:
+      213: -1886611347595594864
+    second: astro demolisherFoundYou_3
+  - first:
+      213: 6350419491360321260
+    second: astro demolisherFoundYou_4
+  - first:
+      213: -6639667274566394931
+    second: astro demolisherFoundYou_5
+  - first:
+      213: 787652100989535383
+    second: astro demolisherFoundYou_6
+  - first:
+      213: 8714833181727354572
+    second: astro demolisherFoundYou_7
+  - first:
+      213: 777950848765616237
+    second: astro demolisherFoundYou_8
+  - first:
+      213: -8660116758968600009
+    second: astro demolisherFoundYou_9
+  - first:
+      213: 4930064169750558400
+    second: astro demolisherFoundYou_10
+  - first:
+      213: 5095009586649504613
+    second: astro demolisherFoundYou_11
+  - first:
+      213: 1604312423852174945
+    second: astro demolisherFoundYou_12
+  - first:
+      213: -5333638179484617331
+    second: astro demolisherFoundYou_13
+  - first:
+      213: -6313228603107475066
+    second: astro demolisherFoundYou_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9084162dafdb29d0800000000000000
+      internalID: -2797896808719417190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_1
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c278640627c403130800000000000000
+      internalID: 3544416960865797932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_2
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330caedd30733a9b0800000000000000
+      internalID: -5070148265741467597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_3
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093f75d99f861d5e0800000000000000
+      internalID: -1886611347595594864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_4
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceeaf35a1e8312850800000000000000
+      internalID: 6350419491360321260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_5
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb1fa0dac92bd3a0800000000000000
+      internalID: -6639667274566394931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_6
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7944216a96d4eea00800000000000000
+      internalID: 787652100989535383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_7
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce65a90b9e41f870800000000000000
+      internalID: 8714833181727354572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_8
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d606369dc26dbca00800000000000000
+      internalID: 777950848765616237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_9
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73af444e0b511d780800000000000000
+      internalID: -8660116758968600009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_10
+      rect:
+        serializedVersion: 2
+        x: 3471
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c6fcd5ed3b1b6440800000000000000
+      internalID: 4930064169750558400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_11
+      rect:
+        serializedVersion: 2
+        x: 3811
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b147b793c15b640800000000000000
+      internalID: 5095009586649504613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_12
+      rect:
+        serializedVersion: 2
+        x: 4151
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e647446a9a34610800000000000000
+      internalID: 1604312423852174945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_13
+      rect:
+        serializedVersion: 2
+        x: 4491
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85bb57a55c1bf5b0800000000000000
+      internalID: -5333638179484617331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherFoundYou_14
+      rect:
+        serializedVersion: 2
+        x: 4831
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68181fdc808e268a0800000000000000
+      internalID: -6313228603107475066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      astro demolisherFoundYou_0: -2797896808719417190
+      astro demolisherFoundYou_1: 3544416960865797932
+      astro demolisherFoundYou_10: 4930064169750558400
+      astro demolisherFoundYou_11: 5095009586649504613
+      astro demolisherFoundYou_12: 1604312423852174945
+      astro demolisherFoundYou_13: -5333638179484617331
+      astro demolisherFoundYou_14: -6313228603107475066
+      astro demolisherFoundYou_2: -5070148265741467597
+      astro demolisherFoundYou_3: -1886611347595594864
+      astro demolisherFoundYou_4: 6350419491360321260
+      astro demolisherFoundYou_5: -6639667274566394931
+      astro demolisherFoundYou_6: 787652100989535383
+      astro demolisherFoundYou_7: 8714833181727354572
+      astro demolisherFoundYou_8: 777950848765616237
+      astro demolisherFoundYou_9: -8660116758968600009
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

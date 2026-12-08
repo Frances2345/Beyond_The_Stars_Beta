@@ -150,7 +150,6 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         if (!IsAlive) return;
 
         currentHealth -= amount;
-        Debug.Log(gameObject.name + " recibió daño. Vida restante " + currentHealth + ".");
 
         if (currentHealth <= 0f)
         {

@@ -2256,7 +2256,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -2353,7 +2353,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -342466,6 +342466,9 @@ MonoBehaviour:
   astroSpecialistCooldown: 7
   astroStriderPrefab: {fileID: 0}
   astroStriderCooldown: 10
+  astroDemolisherPrefab: {fileID: 100000, guid: f51f664c783df4f4586cc23938252157, type: 3}
+  astroDemolisherSpawnScore: 60
+  spawnAstroDemolisherOnce: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

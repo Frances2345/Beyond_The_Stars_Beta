@@ -83,7 +83,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 314862265962496
-    m_Localized: 'PONTOS:'
+    m_Localized: 'Nivel de amenaza'
     m_Metadata:
       m_Items: []
   - m_Id: 443346376200192
@@ -107,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 847776380620800
-    m_Localized: PONTUACAO MAXIMA
+    m_Localized: Nivel de ameaça mais alto
     m_Metadata:
       m_Items: []
   references:

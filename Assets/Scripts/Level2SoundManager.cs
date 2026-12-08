@@ -33,7 +33,7 @@ public class Level2SoundManager : MonoBehaviour
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSource.loop = true;
         musicSource.playOnAwake = false;
-        musicSource.volume = 0.8f;
+        musicSource.volume = 0.6f;
 
         shortmusicSource = gameObject.AddComponent<AudioSource>();
         shortmusicSource.loop = false;

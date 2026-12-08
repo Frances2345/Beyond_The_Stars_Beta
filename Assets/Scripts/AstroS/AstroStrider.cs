@@ -38,6 +38,7 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
     private bool isWaiting = true;
     private float initialTimer = 0f;
     private bool isSoundActive = false;
+    private readonly Collider2D[] steerBuffer = new Collider2D[32];
 
     // ----------------------------
     // BOOLEANOS PARA ANIMACIONES
@@ -119,7 +120,6 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
             {
                 currentShield -= remainingDamage;
                 remainingDamage = 0f;
-                Debug.Log(gameObject.name + " Escudo absorbió " + amount + " de daño. Escudo restante: " + currentShield + ".");
             }
             else
             {
@@ -132,7 +132,6 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
         if (remainingDamage > 0f)
         {
             currentHealth -= remainingDamage;
-            Debug.Log(gameObject.name + " recibió " + remainingDamage + " de daño directo. Vida restante " + currentHealth + ".");
         }
 
         if (currentHealth <= 0f)
@@ -155,7 +154,6 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
             {
                 currentShield = maxShield; 
                 regenTimer = 0f;
-                Debug.Log("¡Escudo de " + gameObject.name + " restaurado por completo!");
             }
 
         }
@@ -302,9 +300,10 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
         {
             Vector2 point = (Vector2)transform.position + moveDir * d;
 
-            Collider2D[] hits = Physics2D.OverlapCircleAll(point, avoidanceRadius);
-            foreach (Collider2D hit in hits)
+            int count = Physics2D.OverlapCircle(point, avoidanceRadius, ContactFilter2D.noFilter, steerBuffer);
+            for (int i = 0; i < count; i++)
             {
+                Collider2D hit = steerBuffer[i];
                 if (hit == null || !hit.CompareTag("Asteroid")) continue;
 
                 // Asteroide delante: virar en perpendicular y alejándose
@@ -374,7 +373,7 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
     private void PerformShoot()
     {
         // ----------------------------
-        // SEÑAL: EMPIEZA DISPARO
+        // SE�'AL: EMPIEZA DISPARO
         // ----------------------------
         IsShooting = true;
 
@@ -408,7 +407,7 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
         }
 
         // ----------------------------
-        // SEÑAL: TERMINA DISPARO
+        // SE�'AL: TERMINA DISPARO
         // ----------------------------
         IsShooting = false;
     }

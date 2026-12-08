@@ -24,10 +24,18 @@ public class GameManager : MonoBehaviour
     public GameObject astroStriderPrefab;
     public float astroStriderCooldown = 10f;
 
+    [Header("AstroDemolisher (nivel de amenaza medio)")]
+    public GameObject astroDemolisherPrefab;
+    [Tooltip("Nivel de amenaza (puntaje) minimo para que aparezca. Medio = 60.")]
+    public int astroDemolisherSpawnScore = 60;
+    public bool spawnAstroDemolisherOnce = true;
+
     private float astroTrooperTimer;
     private float astroSpecialistTimer;
     private float astroStriderTimer;
     private Transform player;
+    private Camera cachedCamera;
+    private bool astroDemolisherSpawned;
 
     void Awake()
     {
@@ -52,6 +60,7 @@ public class GameManager : MonoBehaviour
         DisableTemplate(astroTrooperPrefab);
         DisableTemplate(astroSpecialistPrefab);
         DisableTemplate(astroStriderPrefab);
+        DisableTemplate(astroDemolisherPrefab);
     }
 
     private void DisableTemplate(GameObject template)
@@ -68,6 +77,33 @@ public class GameManager : MonoBehaviour
         {
             player = Player1.Instance.transform;
         }
+
+        cachedCamera = Camera.main;
+
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.OnScoreChanged += HandleThreatChanged;
+            HandleThreatChanged(ScoreManager.Instance.CurrentScore);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.OnScoreChanged -= HandleThreatChanged;
+        }
+    }
+
+    private void HandleThreatChanged(int score)
+    {
+        if (astroDemolisherPrefab == null) return;
+        if (spawnAstroDemolisherOnce && astroDemolisherSpawned) return;
+        if (score < astroDemolisherSpawnScore) return;
+
+        astroDemolisherSpawned = true;
+        SpawnEnemy(astroDemolisherPrefab);
+        Debug.Log("El nivel de amenaza es medio. ¡Ha aparecido el AstroDemolisher!");
     }
 
     private void SpawnPlayer()
@@ -127,7 +163,7 @@ public class GameManager : MonoBehaviour
 
     private void SpawnEnemy(GameObject enemyPrefab)
     {
-        Camera cam = Camera.main;
+        Camera cam = cachedCamera != null ? cachedCamera : (cachedCamera = Camera.main);
         if (cam == null) return;
 
         float halfHeight = cam.orthographicSize;

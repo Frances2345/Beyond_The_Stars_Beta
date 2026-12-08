@@ -1,0 +1,2639 @@
+fileFormatVersion: 2
+guid: ebf98c2d2524b6246b0f0ccb9c26da06
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3390210325409496703
+    second: astro demolisherAttack (1)_0
+  - first:
+      213: -3368392277663298956
+    second: astro demolisherAttack (1)_1
+  - first:
+      213: -7754413956980227256
+    second: astro demolisherAttack (1)_2
+  - first:
+      213: 8749071893760561978
+    second: astro demolisherAttack (1)_3
+  - first:
+      213: 6736455035225077051
+    second: astro demolisherAttack (1)_4
+  - first:
+      213: -8138949993385468859
+    second: astro demolisherAttack (1)_5
+  - first:
+      213: -8982443285265864652
+    second: astro demolisherAttack (1)_6
+  - first:
+      213: 8991426804295943351
+    second: astro demolisherAttack (1)_7
+  - first:
+      213: -3925566437351090708
+    second: astro demolisherAttack (1)_8
+  - first:
+      213: 8100660922629849624
+    second: astro demolisherAttack (1)_9
+  - first:
+      213: -5151670713196012244
+    second: astro demolisherAttack (1)_10
+  - first:
+      213: 2406529785243673422
+    second: astro demolisherAttack (1)_11
+  - first:
+      213: 9074111406483967103
+    second: astro demolisherAttack (1)_12
+  - first:
+      213: 9043387060577268590
+    second: astro demolisherAttack (1)_13
+  - first:
+      213: 5340552797230839203
+    second: astro demolisherAttack (1)_14
+  - first:
+      213: 3640033357652892591
+    second: astro demolisherAttack (1)_15
+  - first:
+      213: 6060481187141636782
+    second: astro demolisherAttack (1)_16
+  - first:
+      213: -346336542021595073
+    second: astro demolisherAttack (1)_17
+  - first:
+      213: -2001289264367710091
+    second: astro demolisherAttack (1)_18
+  - first:
+      213: -8541661559032770462
+    second: astro demolisherAttack (1)_19
+  - first:
+      213: -1180903761707425735
+    second: astro demolisherAttack (1)_20
+  - first:
+      213: 3782593069586809481
+    second: astro demolisherAttack (1)_21
+  - first:
+      213: -3048771386229150473
+    second: astro demolisherAttack (1)_22
+  - first:
+      213: -5709235789181613056
+    second: astro demolisherAttack (1)_23
+  - first:
+      213: -531718428148389426
+    second: astro demolisherAttack (1)_24
+  - first:
+      213: -8020528633908089751
+    second: astro demolisherAttack (1)_25
+  - first:
+      213: 3580221098587113744
+    second: astro demolisherAttack (1)_26
+  - first:
+      213: -7847119876949508971
+    second: astro demolisherAttack (1)_27
+  - first:
+      213: -2121420637329205492
+    second: astro demolisherAttack (1)_28
+  - first:
+      213: -3671311479770854120
+    second: astro demolisherAttack (1)_29
+  - first:
+      213: -857689185158443546
+    second: astro demolisherAttack (1)_30
+  - first:
+      213: 3532966576839308103
+    second: astro demolisherAttack (1)_31
+  - first:
+      213: -3566680203371939884
+    second: astro demolisherAttack (1)_32
+  - first:
+      213: 566113683350339019
+    second: astro demolisherAttack (1)_33
+  - first:
+      213: -3376696847151364331
+    second: astro demolisherAttack (1)_34
+  - first:
+      213: 6453090328954294899
+    second: astro demolisherAttack (1)_35
+  - first:
+      213: 3780111201443405333
+    second: astro demolisherAttack (1)_36
+  - first:
+      213: 1954028421447825443
+    second: astro demolisherAttack (1)_37
+  - first:
+      213: 5736089079151892879
+    second: astro demolisherAttack (1)_38
+  - first:
+      213: -8804697506100772830
+    second: astro demolisherAttack (1)_39
+  - first:
+      213: -2010259412417015414
+    second: astro demolisherAttack (1)_40
+  - first:
+      213: -2856798586883416596
+    second: astro demolisherAttack (1)_41
+  - first:
+      213: -8507728661586262749
+    second: astro demolisherAttack (1)_42
+  - first:
+      213: -4129216719424032644
+    second: astro demolisherAttack (1)_43
+  - first:
+      213: -5564954813942956168
+    second: astro demolisherAttack (1)_44
+  - first:
+      213: -8834848265588457028
+    second: astro demolisherAttack (1)_45
+  - first:
+      213: 6130663574625809564
+    second: astro demolisherAttack (1)_46
+  - first:
+      213: -3090123614690551888
+    second: astro demolisherAttack (1)_47
+  - first:
+      213: 8205035794020463284
+    second: astro demolisherAttack (1)_48
+  - first:
+      213: 9014487747539401996
+    second: astro demolisherAttack (1)_49
+  - first:
+      213: 4464899531994001539
+    second: astro demolisherAttack (1)_50
+  - first:
+      213: 9202213447554687492
+    second: astro demolisherAttack (1)_51
+  - first:
+      213: -1761130118158890480
+    second: astro demolisherAttack (1)_52
+  - first:
+      213: -6338201828275366661
+    second: astro demolisherAttack (1)_53
+  - first:
+      213: 3401596040160739444
+    second: astro demolisherAttack (1)_54
+  - first:
+      213: -4615492384188231831
+    second: astro demolisherAttack (1)_55
+  - first:
+      213: -8312594065771372004
+    second: astro demolisherAttack (1)_56
+  - first:
+      213: -8073041023127246880
+    second: astro demolisherAttack (1)_57
+  - first:
+      213: 1921908606995073568
+    second: astro demolisherAttack (1)_58
+  - first:
+      213: 8719267490105270979
+    second: astro demolisherAttack (1)_59
+  - first:
+      213: 4488157490423946223
+    second: astro demolisherAttack (1)_60
+  - first:
+      213: -3743160196994271408
+    second: astro demolisherAttack (1)_61
+  - first:
+      213: -4389642790489249442
+    second: astro demolisherAttack (1)_62
+  - first:
+      213: -5973556146699262621
+    second: astro demolisherAttack (1)_63
+  - first:
+      213: 238884955020242554
+    second: astro demolisherAttack (1)_64
+  - first:
+      213: 2947281683706311449
+    second: astro demolisherAttack (1)_65
+  - first:
+      213: 8856972001933384182
+    second: astro demolisherAttack (1)_66
+  - first:
+      213: -6417677905111473071
+    second: astro demolisherAttack (1)_67
+  - first:
+      213: 3194611979288463152
+    second: astro demolisherAttack (1)_68
+  - first:
+      213: -1562342634729859765
+    second: astro demolisherAttack (1)_69
+  - first:
+      213: 223973884067068982
+    second: astro demolisherAttack (1)_70
+  - first:
+      213: -1498556367127548329
+    second: astro demolisherAttack (1)_71
+  - first:
+      213: 456077271951713694
+    second: astro demolisherAttack (1)_72
+  - first:
+      213: 3998729688193040163
+    second: astro demolisherAttack (1)_73
+  - first:
+      213: -1139300899588174686
+    second: astro demolisherAttack (1)_74
+  - first:
+      213: 2806558394873566223
+    second: astro demolisherAttack (1)_75
+  - first:
+      213: -6202663636812463346
+    second: astro demolisherAttack (1)_76
+  - first:
+      213: 8984466963336611005
+    second: astro demolisherAttack (1)_77
+  - first:
+      213: 8480989333549490403
+    second: astro demolisherAttack (1)_78
+  - first:
+      213: -5079592498429499870
+    second: astro demolisherAttack (1)_79
+  - first:
+      213: 5957831564627042466
+    second: astro demolisherAttack (1)_80
+  - first:
+      213: 7966107444436852042
+    second: astro demolisherAttack (1)_81
+  - first:
+      213: -932436054248863589
+    second: astro demolisherAttack (1)_82
+  - first:
+      213: -270287617661328088
+    second: astro demolisherAttack (1)_83
+  - first:
+      213: -3105029215847803837
+    second: astro demolisherAttack (1)_84
+  - first:
+      213: 7682019519681071229
+    second: astro demolisherAttack (1)_85
+  - first:
+      213: 8494011170211850682
+    second: astro demolisherAttack (1)_86
+  - first:
+      213: 2542378879314584401
+    second: astro demolisherAttack (1)_87
+  - first:
+      213: 2991757395286121595
+    second: astro demolisherAttack (1)_88
+  - first:
+      213: 4358458736171612556
+    second: astro demolisherAttack (1)_89
+  - first:
+      213: 7561475551368511092
+    second: astro demolisherAttack (1)_90
+  - first:
+      213: 6382114947970366049
+    second: astro demolisherAttack (1)_91
+  - first:
+      213: -4862240639093906030
+    second: astro demolisherAttack (1)_92
+  - first:
+      213: 3316082713549345314
+    second: astro demolisherAttack (1)_93
+  - first:
+      213: -3884847266250299744
+    second: astro demolisherAttack (1)_94
+  - first:
+      213: 938510453524178940
+    second: astro demolisherAttack (1)_95
+  - first:
+      213: 1789986637528907801
+    second: astro demolisherAttack (1)_96
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1810b10dbad83f0d0800000000000000
+      internalID: -3390210325409496703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_1
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ac5b9e1111141d0800000000000000
+      internalID: -3368392277663298956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_2
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843ccdc3799c26490800000000000000
+      internalID: -7754413956980227256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_3
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33d3f56882fa6970800000000000000
+      internalID: 8749071893760561978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_4
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b357bfbc922bc7d50800000000000000
+      internalID: 6736455035225077051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_5
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c579f5a14ac0f80800000000000000
+      internalID: -8138949993385468859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_6
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438a2ae4c63f75380800000000000000
+      internalID: -8982443285265864652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_7
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b44cf53a07f7cc70800000000000000
+      internalID: 8991426804295943351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_8
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce51e7faf169589c0800000000000000
+      internalID: -3925566437351090708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_9
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 3152
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8128d33a0345b6070800000000000000
+      internalID: 8100660922629849624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_10
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d1b24f7c69188b0800000000000000
+      internalID: -5151670713196012244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_11
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43a8ded616b56120800000000000000
+      internalID: 2406529785243673422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_12
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c0ccb5f38bded70800000000000000
+      internalID: 9074111406483967103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_13
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6372102e90908d70800000000000000
+      internalID: 9043387060577268590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_14
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5b92f39747d1a40800000000000000
+      internalID: 5340552797230839203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_15
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab19759d0ff38230800000000000000
+      internalID: 3640033357652892591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_16
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2d387a7872b1450800000000000000
+      internalID: 6060481187141636782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_17
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30d01000c0913bf0800000000000000
+      internalID: -346336542021595073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_18
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5705f80740ef934e0800000000000000
+      internalID: -2001289264367710091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_19
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 2812
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2601e36511ce57980800000000000000
+      internalID: -8541661559032770462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_20
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930a18119469c9fe0800000000000000
+      internalID: -1180903761707425735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_21
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98283921b587e7430800000000000000
+      internalID: 3782593069586809481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_22
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fcaf6ac39690b5d0800000000000000
+      internalID: -3048771386229150473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_23
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c02ee6c48b4c0b0800000000000000
+      internalID: -5709235789181613056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_24
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9afa128e4fe98f0800000000000000
+      internalID: -531718428148389426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_25
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c2f09b3bb51b090800000000000000
+      internalID: -8020528633908089751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_26
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019c4aece108fa130800000000000000
+      internalID: 3580221098587113744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_27
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c74883c0e691390800000000000000
+      internalID: -7847119876949508971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_28
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c075fcc8b233f82e0800000000000000
+      internalID: -2121420637329205492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_29
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 2472
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81dc17c19a1ec0dc0800000000000000
+      internalID: -3671311479770854120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_30
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edcfe6fa30e814f0800000000000000
+      internalID: -857689185158443546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_31
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743b5d7126e970130800000000000000
+      internalID: 3532966576839308103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_32
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7f89a804b908ec0800000000000000
+      internalID: -3566680203371939884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_33
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcdb596456d3bd700800000000000000
+      internalID: 566113683350339019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_34
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5178c57ab109321d0800000000000000
+      internalID: -3376696847151364331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_35
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37254d8d67bfd8950800000000000000
+      internalID: 6453090328954294899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_36
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e528d1c17a57430800000000000000
+      internalID: 3780111201443405333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_37
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3283a651f7a1e1b10800000000000000
+      internalID: 1954028421447825443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_38
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8998da50aeaa9f40800000000000000
+      internalID: 5736089079151892879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_39
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 2132
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 220881a744e6fc580800000000000000
+      internalID: -8804697506100772830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_40
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a819f7817bf1a14e0800000000000000
+      internalID: -2010259412417015414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_41
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cedd9f932dc9a58d0800000000000000
+      internalID: -2856798586883416596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_42
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325cdb0bbd97ee980800000000000000
+      internalID: -8507728661586262749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_43
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70702e654312b6c0800000000000000
+      internalID: -4129216719424032644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_44
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f74d3c41f45c2b0800000000000000
+      internalID: -5564954813942956168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_45
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1cf1dbf40546580800000000000000
+      internalID: -8834848265588457028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_46
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c947ffa1a0e741550800000000000000
+      internalID: 6130663574625809564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_47
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7d252d1fcad15d0800000000000000
+      internalID: -3090123614690551888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_48
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b274ff15942ed170800000000000000
+      internalID: 8205035794020463284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_49
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 1792
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d723878d4e91d70800000000000000
+      internalID: 9014487747539401996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_50
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3807f42e77286fd30800000000000000
+      internalID: 4464899531994001539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_51
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402e1d80064d4bf70800000000000000
+      internalID: 9202213447554687492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_52
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ac5e70d753f87e0800000000000000
+      internalID: -1761130118158890480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_53
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf45ae6b40f2a08a0800000000000000
+      internalID: -6338201828275366661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_54
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470082b7395e43f20800000000000000
+      internalID: 3401596040160739444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_55
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f80f8612a72ffb0800000000000000
+      internalID: -4615492384188231831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_56
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c126dab3dbbb3ac80800000000000000
+      internalID: -8312594065771372004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_57
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7285756fbc6ff80800000000000000
+      internalID: -8073041023127246880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_58
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a05b202bdfbaa10800000000000000
+      internalID: 1921908606995073568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_59
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 1452
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c22659e59f010970800000000000000
+      internalID: 8719267490105270979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_60
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb5ab05573294e30800000000000000
+      internalID: 4488157490423946223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_61
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05776c802af9d0cc0800000000000000
+      internalID: -3743160196994271408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_62
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59a80ea32bd413c0800000000000000
+      internalID: -4389642790489249442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_63
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365a326755aa91da0800000000000000
+      internalID: -5973556146699262621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_64
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7eaa26d990b05300800000000000000
+      internalID: 238884955020242554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_65
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91374527319d6e820800000000000000
+      internalID: 2947281683706311449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_66
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9d1d80c194aea70800000000000000
+      internalID: 8856972001933384182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_67
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15425f692f3dfe6a0800000000000000
+      internalID: -6417677905111473071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_68
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03742bc5baa855c20800000000000000
+      internalID: 3194611979288463152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_69
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 1112
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b459a7fb6a1715ae0800000000000000
+      internalID: -1562342634729859765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_70
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c38c69f07bb1300800000000000000
+      internalID: 223973884067068982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_71
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e667d7cee043be0800000000000000
+      internalID: -1498556367127548329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_72
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95afc8ccdf445600800000000000000
+      internalID: 456077271951713694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_73
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ffd8917775e7730800000000000000
+      internalID: 3998729688193040163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_74
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac83cb3ed36030f0800000000000000
+      internalID: -1139300899588174686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_75
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0454d78df5e2f620800000000000000
+      internalID: 2806558394873566223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_76
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e038f821946bbe9a0800000000000000
+      internalID: -6202663636812463346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_77
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db449e5f91d3fac70800000000000000
+      internalID: 8984466963336611005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_78
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0281a5dd682b570800000000000000
+      internalID: 8480989333549490403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_79
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 772
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226ee571989a189b0800000000000000
+      internalID: -5079592498429499870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_80
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a06439fd387ea250800000000000000
+      internalID: 5957831564627042466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_81
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4dd044b38c4d8e60800000000000000
+      internalID: 7966107444436852042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_82
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98cab259525f03f0800000000000000
+      internalID: -932436054248863589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_83
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8252c1208debf3cf0800000000000000
+      internalID: -270287617661328088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_84
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3449e2c1168b8e4d0800000000000000
+      internalID: -3105029215847803837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_85
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7805345d040c9a60800000000000000
+      internalID: 7682019519681071229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_86
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab96da6f72ac0e570800000000000000
+      internalID: 8494011170211850682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_87
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1536002ee18584320800000000000000
+      internalID: 2542378879314584401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_88
+      rect:
+        serializedVersion: 2
+        x: 2791
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c5d20008bd48920800000000000000
+      internalID: 2991757395286121595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_89
+      rect:
+        serializedVersion: 2
+        x: 3131
+        y: 432
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89f4b1e02b5c7c30800000000000000
+      internalID: 4358458736171612556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_90
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47efe1993f1cfe860800000000000000
+      internalID: 7561475551368511092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_91
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16afb753bb3d19850800000000000000
+      internalID: 6382114947970366049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_92
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295e65666e9d58cb0800000000000000
+      internalID: -4862240639093906030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_93
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2221cea98a7150e20800000000000000
+      internalID: 3316082713549345314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_94
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a6e0808eff361ac0800000000000000
+      internalID: -3884847266250299744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_95
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7ac48f842460d00800000000000000
+      internalID: 938510453524178940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: astro demolisherAttack (1)_96
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 92
+        width: 198
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9104b92fc5f47d810800000000000000
+      internalID: 1789986637528907801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      astro demolisherAttack (1)_0: -3390210325409496703
+      astro demolisherAttack (1)_1: -3368392277663298956
+      astro demolisherAttack (1)_10: -5151670713196012244
+      astro demolisherAttack (1)_11: 2406529785243673422
+      astro demolisherAttack (1)_12: 9074111406483967103
+      astro demolisherAttack (1)_13: 9043387060577268590
+      astro demolisherAttack (1)_14: 5340552797230839203
+      astro demolisherAttack (1)_15: 3640033357652892591
+      astro demolisherAttack (1)_16: 6060481187141636782
+      astro demolisherAttack (1)_17: -346336542021595073
+      astro demolisherAttack (1)_18: -2001289264367710091
+      astro demolisherAttack (1)_19: -8541661559032770462
+      astro demolisherAttack (1)_2: -7754413956980227256
+      astro demolisherAttack (1)_20: -1180903761707425735
+      astro demolisherAttack (1)_21: 3782593069586809481
+      astro demolisherAttack (1)_22: -3048771386229150473
+      astro demolisherAttack (1)_23: -5709235789181613056
+      astro demolisherAttack (1)_24: -531718428148389426
+      astro demolisherAttack (1)_25: -8020528633908089751
+      astro demolisherAttack (1)_26: 3580221098587113744
+      astro demolisherAttack (1)_27: -7847119876949508971
+      astro demolisherAttack (1)_28: -2121420637329205492
+      astro demolisherAttack (1)_29: -3671311479770854120
+      astro demolisherAttack (1)_3: 8749071893760561978
+      astro demolisherAttack (1)_30: -857689185158443546
+      astro demolisherAttack (1)_31: 3532966576839308103
+      astro demolisherAttack (1)_32: -3566680203371939884
+      astro demolisherAttack (1)_33: 566113683350339019
+      astro demolisherAttack (1)_34: -3376696847151364331
+      astro demolisherAttack (1)_35: 6453090328954294899
+      astro demolisherAttack (1)_36: 3780111201443405333
+      astro demolisherAttack (1)_37: 1954028421447825443
+      astro demolisherAttack (1)_38: 5736089079151892879
+      astro demolisherAttack (1)_39: -8804697506100772830
+      astro demolisherAttack (1)_4: 6736455035225077051
+      astro demolisherAttack (1)_40: -2010259412417015414
+      astro demolisherAttack (1)_41: -2856798586883416596
+      astro demolisherAttack (1)_42: -8507728661586262749
+      astro demolisherAttack (1)_43: -4129216719424032644
+      astro demolisherAttack (1)_44: -5564954813942956168
+      astro demolisherAttack (1)_45: -8834848265588457028
+      astro demolisherAttack (1)_46: 6130663574625809564
+      astro demolisherAttack (1)_47: -3090123614690551888
+      astro demolisherAttack (1)_48: 8205035794020463284
+      astro demolisherAttack (1)_49: 9014487747539401996
+      astro demolisherAttack (1)_5: -8138949993385468859
+      astro demolisherAttack (1)_50: 4464899531994001539
+      astro demolisherAttack (1)_51: 9202213447554687492
+      astro demolisherAttack (1)_52: -1761130118158890480
+      astro demolisherAttack (1)_53: -6338201828275366661
+      astro demolisherAttack (1)_54: 3401596040160739444
+      astro demolisherAttack (1)_55: -4615492384188231831
+      astro demolisherAttack (1)_56: -8312594065771372004
+      astro demolisherAttack (1)_57: -8073041023127246880
+      astro demolisherAttack (1)_58: 1921908606995073568
+      astro demolisherAttack (1)_59: 8719267490105270979
+      astro demolisherAttack (1)_6: -8982443285265864652
+      astro demolisherAttack (1)_60: 4488157490423946223
+      astro demolisherAttack (1)_61: -3743160196994271408
+      astro demolisherAttack (1)_62: -4389642790489249442
+      astro demolisherAttack (1)_63: -5973556146699262621
+      astro demolisherAttack (1)_64: 238884955020242554
+      astro demolisherAttack (1)_65: 2947281683706311449
+      astro demolisherAttack (1)_66: 8856972001933384182
+      astro demolisherAttack (1)_67: -6417677905111473071
+      astro demolisherAttack (1)_68: 3194611979288463152
+      astro demolisherAttack (1)_69: -1562342634729859765
+      astro demolisherAttack (1)_7: 8991426804295943351
+      astro demolisherAttack (1)_70: 223973884067068982
+      astro demolisherAttack (1)_71: -1498556367127548329
+      astro demolisherAttack (1)_72: 456077271951713694
+      astro demolisherAttack (1)_73: 3998729688193040163
+      astro demolisherAttack (1)_74: -1139300899588174686
+      astro demolisherAttack (1)_75: 2806558394873566223
+      astro demolisherAttack (1)_76: -6202663636812463346
+      astro demolisherAttack (1)_77: 8984466963336611005
+      astro demolisherAttack (1)_78: 8480989333549490403
+      astro demolisherAttack (1)_79: -5079592498429499870
+      astro demolisherAttack (1)_8: -3925566437351090708
+      astro demolisherAttack (1)_80: 5957831564627042466
+      astro demolisherAttack (1)_81: 7966107444436852042
+      astro demolisherAttack (1)_82: -932436054248863589
+      astro demolisherAttack (1)_83: -270287617661328088
+      astro demolisherAttack (1)_84: -3105029215847803837
+      astro demolisherAttack (1)_85: 7682019519681071229
+      astro demolisherAttack (1)_86: 8494011170211850682
+      astro demolisherAttack (1)_87: 2542378879314584401
+      astro demolisherAttack (1)_88: 2991757395286121595
+      astro demolisherAttack (1)_89: 4358458736171612556
+      astro demolisherAttack (1)_9: 8100660922629849624
+      astro demolisherAttack (1)_90: 7561475551368511092
+      astro demolisherAttack (1)_91: 6382114947970366049
+      astro demolisherAttack (1)_92: -4862240639093906030
+      astro demolisherAttack (1)_93: 3316082713549345314
+      astro demolisherAttack (1)_94: -3884847266250299744
+      astro demolisherAttack (1)_95: 938510453524178940
+      astro demolisherAttack (1)_96: 1789986637528907801
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

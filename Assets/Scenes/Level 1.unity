@@ -7745,7 +7745,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62914ce10b2df1a41a7aaf1ab04b985d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LevelMusicClip: {fileID: 0}
+  LevelMusicClip: {fileID: 8300000, guid: a79145f2aa0f5d342a35effeba530879, type: 3}
   PlayerHitClip: {fileID: 8300000, guid: 593105e764f92494690c207aec974d46, type: 3}
   PlayerDeathClip: {fileID: 8300000, guid: d3583ad0bf7d75c448f779978128b4a5, type: 3}
   PlayerShootClip: {fileID: 8300000, guid: 2bb18942666046746b57f3bab9243f1a, type: 3}
@@ -8186,8 +8186,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: a79145f2aa0f5d342a35effeba530879, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -64031,6 +64031,9 @@ MonoBehaviour:
   astroSpecialistCooldown: 16
   astroStriderPrefab: {fileID: 736978574}
   astroStriderCooldown: 33
+  astroDemolisherPrefab: {fileID: 100000, guid: f51f664c783df4f4586cc23938252157, type: 3}
+  astroDemolisherSpawnScore: 60
+  spawnAstroDemolisherOnce: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -11,6 +11,8 @@ public class ScoreManager : MonoBehaviour
     private int currentScore = 0;
     private int highScore = 0;
 
+    public int CurrentScore => currentScore;
+
     private const string HighScoreKey = "HighScore";
 
 

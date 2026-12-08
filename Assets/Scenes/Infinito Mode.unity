@@ -5438,6 +5438,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 976402891}
   m_CullTransparentMesh: 1
+--- !u!114 &990000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 380842634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d0b848e3f3c42c3839939d0c8f6709b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerPrefab: {fileID: 1738022902, guid: 12000fb8c25e4ca9be65e4f3f7ca2ab2, type: 3}
+  playerSpawnPoint: {fileID: 0}
+  playerSpawnPosition: {x: 0.0203, y: -2.1785, z: 0}
+  spawnPlayerOnStart: 1
+  distanciaExtra: 4
+  astroTrooperPrefab: {fileID: 766191529}
+  astroTrooperCooldown: 4
+  astroSpecialistPrefab: {fileID: 354262715}
+  astroSpecialistCooldown: 9
+  astroStriderPrefab: {fileID: 736978574}
+  astroStriderCooldown: 20
+  astroDemolisherPrefab: {fileID: 100000, guid: f51f664c783df4f4586cc23938252157, type: 3}
+  astroDemolisherSpawnScore: 3
+  spawnAstroDemolisherOnce: 1
 --- !u!1 &990242825
 GameObject:
   m_ObjectHideFlags: 0
@@ -8332,8 +8358,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: a79145f2aa0f5d342a35effeba530879, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -64190,29 +64216,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 530b92e2711f4d144b5814ffcdaec459, type: 3}
---- !u!114 &990000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 380842634}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d0b848e3f3c42c3839939d0c8f6709b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerPrefab: {fileID: 1738022902, guid: 12000fb8c25e4ca9be65e4f3f7ca2ab2, type: 3}
-  playerSpawnPoint: {fileID: 0}
-  playerSpawnPosition: {x: 0.0203, y: -2.1785, z: 0}
-  spawnPlayerOnStart: 1
-  distanciaExtra: 4
-  astroTrooperPrefab: {fileID: 766191529}
-  astroTrooperCooldown: 4
-  astroSpecialistPrefab: {fileID: 354262715}
-  astroSpecialistCooldown: 9
-  astroStriderPrefab: {fileID: 736978574}
-  astroStriderCooldown: 20
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -64269,4 +64272,3 @@ SceneRoots:
   - {fileID: 830067029}
   - {fileID: 2070019167}
   - {fileID: 900000002}
-

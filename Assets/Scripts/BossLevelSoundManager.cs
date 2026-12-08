@@ -51,7 +51,7 @@ public class BossLevelSoundManager : MonoBehaviour
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSource.loop = true;
         musicSource.playOnAwake = false;
-        musicSource.volume = 0.8f;
+        musicSource.volume = 0.6f;
 
         clipSource = gameObject.AddComponent<AudioSource>();
         clipSource.loop = false;
