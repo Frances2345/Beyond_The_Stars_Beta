@@ -5455,6 +5455,9 @@ MonoBehaviour:
   playerSpawnPosition: {x: 0.0203, y: -2.1785, z: 0}
   spawnPlayerOnStart: 1
   distanciaExtra: 4
+  useScoreSpawnProgression: 1
+  astroSpecialistUnlockScore: 10
+  astroStriderUnlockScore: 10
   astroTrooperPrefab: {fileID: 766191529}
   astroTrooperCooldown: 4
   astroSpecialistPrefab: {fileID: 354262715}
@@ -5462,7 +5465,7 @@ MonoBehaviour:
   astroStriderPrefab: {fileID: 736978574}
   astroStriderCooldown: 20
   astroDemolisherPrefab: {fileID: 100000, guid: f51f664c783df4f4586cc23938252157, type: 3}
-  astroDemolisherSpawnScore: 3
+  astroDemolisherSpawnScore: 10
   spawnAstroDemolisherOnce: 1
 --- !u!1 &990242825
 GameObject:
@@ -63926,6 +63929,14 @@ PrefabInstance:
     - target: {fileID: 5024826890722359995, guid: 14488e1c56f60f24183379ca9a97cd58, type: 3}
       propertyPath: moveSpeed
       value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5024826890722359995, guid: 14488e1c56f60f24183379ca9a97cd58, type: 3}
+      propertyPath: maxApproachSpeed
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5024826890722359995, guid: 14488e1c56f60f24183379ca9a97cd58, type: 3}
+      propertyPath: approachSpeedPerUnit
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 5024826890722359995, guid: 14488e1c56f60f24183379ca9a97cd58, type: 3}
       propertyPath: shootTime

@@ -186,7 +186,7 @@ MonoBehaviour:
   scoreValue: 1500
   regenerateShield: 0
   regenCooldownTime: 8
-  moveSpeed: 6
+  moveSpeed: 50
   minDistance: 20
   maxDistance: 38
   strafeFactor: 0.55

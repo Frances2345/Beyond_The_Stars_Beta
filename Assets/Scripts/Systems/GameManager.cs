@@ -15,6 +15,11 @@ public class GameManager : MonoBehaviour
     [Tooltip("Distancia extra fuera de la camara donde aparecen los enemigos.")]
     public float distanciaExtra = 2f;
 
+    [Header("Progresion de spawns")]
+    public bool useScoreSpawnProgression = false;
+    public int astroSpecialistUnlockScore = 10;
+    public int astroStriderUnlockScore = 10;
+
     public GameObject astroTrooperPrefab;
     public float astroTrooperCooldown = 5f;
 
@@ -141,9 +146,27 @@ public class GameManager : MonoBehaviour
             if (player == null) return;
         }
 
+        int currentScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0;
+
         SpawnByTimer(ref astroTrooperTimer, astroTrooperCooldown, astroTrooperPrefab);
-        SpawnByTimer(ref astroSpecialistTimer, astroSpecialistCooldown, astroSpecialistPrefab);
-        SpawnByTimer(ref astroStriderTimer, astroStriderCooldown, astroStriderPrefab);
+
+        if (!useScoreSpawnProgression || currentScore >= astroSpecialistUnlockScore)
+        {
+            SpawnByTimer(ref astroSpecialistTimer, astroSpecialistCooldown, astroSpecialistPrefab);
+        }
+        else
+        {
+            astroSpecialistTimer = 0f;
+        }
+
+        if (!useScoreSpawnProgression || currentScore >= astroStriderUnlockScore)
+        {
+            SpawnByTimer(ref astroStriderTimer, astroStriderCooldown, astroStriderPrefab);
+        }
+        else
+        {
+            astroStriderTimer = 0f;
+        }
     }
 
     private void SpawnByTimer(ref float timer, float cooldown, GameObject enemyPrefab)

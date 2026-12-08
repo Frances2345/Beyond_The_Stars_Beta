@@ -71,6 +71,13 @@ public class Player1 : MonoBehaviour, IDamageable
 
     public GameObject bulletPrefab;
     public float bulletSpeed = 15;
+    public Transform[] firePoints;
+
+    [Header("Mejora de balas")]
+    public bool bulletsUpgraded = false;
+    public float bulletUpgradeSize = 1.25f;
+    public float bulletUpgradeDamageMultiplier = 1.5f;
+
     private Collider2D playerCollider;
 
     public float speed = 12f;
@@ -308,11 +315,44 @@ public class Player1 : MonoBehaviour, IDamageable
 
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0f;
-        Vector3 direction = (mousePos - transform.position).normalized;
 
-        GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        if (firePoints != null && firePoints.Length > 0)
+        {
+            foreach (Transform firePoint in firePoints)
+            {
+                if (firePoint != null)
+                {
+                    FireBullet(firePoint.position, mousePos);
+                }
+            }
+        }
+        else
+        {
+            FireBullet(transform.position, mousePos);
+        }
+    }
+
+    private void FireBullet(Vector3 origin, Vector3 target)
+    {
+        Vector3 direction = (target - origin).normalized;
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            direction = transform.right;
+        }
+
+        GameObject bullet = Instantiate(bulletPrefab, origin, Quaternion.identity);
+
+        if (bulletsUpgraded)
+        {
+            bullet.transform.localScale *= bulletUpgradeSize;
+            BulletPlayer bulletPlayer = bullet.GetComponent<BulletPlayer>();
+            if (bulletPlayer != null)
+            {
+                bulletPlayer.SetDamage(bulletPlayer.DamageAmount * bulletUpgradeDamageMultiplier);
+            }
+        }
+
         Rigidbody2D rbBullet = bullet.GetComponent<Rigidbody2D>();
-
         if (rbBullet != null)
         {
             rbBullet.linearVelocity = direction * bulletSpeed;
@@ -323,6 +363,11 @@ public class Player1 : MonoBehaviour, IDamageable
         {
             Physics2D.IgnoreCollision(playerCollider, bulletCollider);
         }
+    }
+
+    public void UpgradeBullets()
+    {
+        bulletsUpgraded = true;
     }
 
     private void Update()

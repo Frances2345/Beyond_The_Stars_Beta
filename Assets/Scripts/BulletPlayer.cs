@@ -13,6 +13,11 @@ public class BulletPlayer : MonoBehaviour, IAttackable
     public float DamageAmount => damageAmount;
     public float TimeDestroy = 5f;
 
+    public void SetDamage(float value)
+    {
+        damageAmount = Mathf.Max(0f, value);
+    }
+
     [SerializeField] private AudioClip shootSoundClip;
     private AudioSource audioSource;
 

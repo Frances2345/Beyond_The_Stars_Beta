@@ -21,11 +21,16 @@ public class AstroTrooper : MonoBehaviour, IDamageable
     public event Action OnDied;
 
     public GameObject bulletPrefab;
+    public Transform[] firePoints;
     private GameObject jugador;
     private Rigidbody2D rb;
 
     [Header("Escudo del jugador (bala)")]
     public float shieldDamage = 5f;
+
+    [Header("Tecnologia encontrada")]
+    public GameObject technologyPickupPrefab;
+    [Range(0f, 1f)] public float technologyDropChance = 0.25f;
 
     public float moveSpeed = 2f;
     public float bulletSpeed = 8f;
@@ -456,8 +461,33 @@ public class AstroTrooper : MonoBehaviour, IDamageable
             return;
         }
 
-        Vector3 direction = (jugador.transform.position - transform.position).normalized;
-        GameObject bala = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        if (firePoints != null && firePoints.Length > 0)
+        {
+            foreach (Transform firePoint in firePoints)
+            {
+                if (firePoint != null)
+                {
+                    FireBullet(firePoint.position);
+                }
+            }
+        }
+        else
+        {
+            FireBullet(transform.position);
+        }
+
+        IsShooting = false;
+    }
+
+    private void FireBullet(Vector3 origin)
+    {
+        Vector2 direction = ((Vector2)jugador.transform.position - (Vector2)origin).normalized;
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            direction = Vector2.up;
+        }
+
+        GameObject bala = Instantiate(bulletPrefab, origin, Quaternion.identity);
         Rigidbody2D rbBullet = bala.GetComponent<Rigidbody2D>();
 
         if (rbBullet != null)
@@ -470,8 +500,6 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         {
             bulletScript.shieldDamage = shieldDamage;
         }
-
-        IsShooting = false;
     }
 
     // ----------------------------
@@ -638,6 +666,11 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         if (Level1SoundManager.Instance != null && Level1SoundManager.Instance.AstroDeath != null)
         {
             Level1SoundManager.Instance.PlayClip(Level1SoundManager.Instance.AstroDeath, transform.position);
+        }
+
+        if (technologyPickupPrefab != null && UnityEngine.Random.value <= technologyDropChance)
+        {
+            Instantiate(technologyPickupPrefab, transform.position, Quaternion.identity);
         }
 
         Debug.Log(gameObject.name + " ha sido eliminado.");
