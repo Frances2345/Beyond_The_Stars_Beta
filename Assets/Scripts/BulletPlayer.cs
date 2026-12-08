@@ -13,6 +13,11 @@ public class BulletPlayer : MonoBehaviour, IAttackable
     public float DamageAmount => damageAmount;
     public float TimeDestroy = 5f;
 
+    [Header("Estela de energia")]
+    public Color trailColor = new Color(0.35f, 0.9f, 1f, 0.85f);
+    public float trailWidth = 0.55f;
+    public float trailTime = 0.18f;
+
     public void SetDamage(float value)
     {
         damageAmount = Mathf.Max(0f, value);
@@ -23,6 +28,8 @@ public class BulletPlayer : MonoBehaviour, IAttackable
 
     private void Awake()
     {
+        EnergyTrail.Attach(gameObject, trailColor, trailWidth, trailTime);
+
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {

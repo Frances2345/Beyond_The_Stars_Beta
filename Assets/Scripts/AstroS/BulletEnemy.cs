@@ -21,8 +21,14 @@ public class BulletEnemy : MonoBehaviour, IAttackable
     public float DamageAmount => damageAmount;
     public float TimeDestroy = 5f;
 
+    [Header("Estela de energia")]
+    public Color trailColor = new Color(1f, 0.55f, 0.12f, 0.85f);
+    public float trailWidth = 0.6f;
+    public float trailTime = 0.18f;
+
     private void Awake()
     {
+        EnergyTrail.Attach(gameObject, trailColor, trailWidth, trailTime);
         absorbHitsLeft = Mathf.Max(1, absorbHits);
     }
 

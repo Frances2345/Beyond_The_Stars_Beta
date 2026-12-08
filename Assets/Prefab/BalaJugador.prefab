@@ -184,6 +184,9 @@ MonoBehaviour:
   splitForceMultiplier: 0.9
   IgnoreTag: Player
   TimeDestroy: 5
+  trailColor: {r: 0.35, g: 0.9, b: 1, a: 0.85}
+  trailWidth: 0.55
+  trailTime: 0.18
   shootSoundClip: {fileID: 8300000, guid: 2bb18942666046746b57f3bab9243f1a, type: 3}
 --- !u!82 &2846081606012221568
 AudioSource:

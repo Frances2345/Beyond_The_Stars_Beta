@@ -182,3 +182,6 @@ MonoBehaviour:
   damageAmount: 15
   splitForceMultiplier: 0.7
   TimeDestroy: 5
+  trailColor: {r: 1, g: 0.55, b: 0.12, a: 0.85}
+  trailWidth: 0.6
+  trailTime: 0.18
