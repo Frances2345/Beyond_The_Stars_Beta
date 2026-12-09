@@ -3,6 +3,14 @@ using Unity.Cinemachine;
 
 public class CameraZoom : MonoBehaviour
 {
+    public static bool IsZoomedOutAtLeast(float rangePercent)
+    {
+        CameraZoom zoom = FindFirstObjectByType<CameraZoom>();
+        if (zoom == null || zoom.maxZoom <= zoom.minZoom) return false;
+        float progress = Mathf.InverseLerp(zoom.minZoom, zoom.maxZoom, zoom.currentSize);
+        return progress >= Mathf.Clamp01(rangePercent);
+    }
+
     [Header("Zoom")]
     [Tooltip("Cuanto cambia el tamano por cada paso de la rueda.")]
     public float zoomStep = 4f;

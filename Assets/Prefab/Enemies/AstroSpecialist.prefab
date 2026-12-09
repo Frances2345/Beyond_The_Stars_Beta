@@ -35,7 +35,8 @@ Transform:
   m_LocalPosition: {x: 139.4925, y: 0.1739, z: 0}
   m_LocalScale: {x: 2.1199605, y: 2.0767336, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 717171717171717171}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1946789899939432022
@@ -109,8 +110,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c285592a65ae13409036c8bbb45f260, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  combatStyle: 0
+  firePoint: {fileID: 717171717171717171}
+  burstCount: 4
+  burstInterval: 0.16
   AstroSpecialistAnimator: {fileID: 0}
-  maxHealth: 350
+  maxHealth: 1600
   scoreValue: 4
   player: {fileID: 0}
   moveSpeed: 25
@@ -120,21 +125,33 @@ MonoBehaviour:
   orbitSpeed: 55
   orbitDistance: 8
   dashRange: 65
-  dashSpeed: 100
-  dashDuration: 6
-  dashCooldown: 6
+  dashSpeed: 180
+  dashDuration: 0.45
+  dashCooldown: 2
   dashForce: 150
   avoidanceRadius: 20
   avoidanceStrength: 20
   dashAsteroidDamage: 100
   dashAsteroidSplitMultiplier: 0.5
   dashAsteroidBreakRadius: 1.5
-  canShoot: 0
+  canShoot: 1
   bulletPrefab: {fileID: 4536164769012720496, guid: 5d51fb80511e0b1419eb4d8d25fa2946, type: 3}
   fireRate: 1
   bulletSpeed: 35
   shootRange: 60
   shieldDamage: 150
+  meleeRange: 16
+  comboCooldown: 2
+  comboHitDamage: 45
+  comboHitKnockback: 35
+  comboHits: 4
+  flankCooldown: 14
+  invisibilityDuration: 1.5
+  lungeDamage: 100
+  lungeKnockback: 150
+  retreatDistance: 24
+  invisibilityPickupPrefab: {fileID: 900000, guid: da06f4e5b7c829130d4e5f60718293a4, type: 3}
+  invisibilityDropChance: 0.35
   IsCharging: 0
 --- !u!50 &-2368120764104376192
 Rigidbody2D:
@@ -289,3 +306,34 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &717171717171717170
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 717171717171717171}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &717171717171717171
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717171717171717170}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1, y: -1.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 303768824034579493}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

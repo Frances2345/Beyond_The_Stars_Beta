@@ -40,6 +40,9 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
     private float initialTimer = 0f;
     private bool isSoundActive = false;
     private readonly Collider2D[] steerBuffer = new Collider2D[32];
+    private Vector2 lastKnownPlayerPosition;
+    private Vector2 searchTarget;
+    private float nextSearchTargetTime;
 
     // ----------------------------
     // BOOLEANOS PARA ANIMACIONES
@@ -90,6 +93,7 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
         currentShield = maxShield;
 
         jugador = GameObject.FindGameObjectWithTag("Player");
+        if (jugador != null) lastKnownPlayerPosition = jugador.transform.position;
         if (jugador == null)
         {
             Debug.LogWarning("No se encontró el jugador de tag 'Player'");
@@ -147,6 +151,21 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
         {
             return;
         }
+
+        if (Player1.Instance != null && Player1.Instance.IsInvisible)
+        {
+            IsCharging = false; IsShooting = false;
+            if (Time.time >= nextSearchTargetTime || Vector2.Distance(transform.position, searchTarget) < 3f)
+            {
+                Vector2 offset = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(18f, 48f);
+                searchTarget = lastKnownPlayerPosition + offset;
+                nextSearchTargetTime = Time.time + UnityEngine.Random.Range(2f, 4f);
+            }
+            Vector2 patrol = searchTarget - (Vector2)transform.position;
+            rb.linearVelocity = patrol.sqrMagnitude > 4f ? patrol.normalized * moveSpeed : Vector2.zero;
+            return;
+        }
+        lastKnownPlayerPosition = jugador.transform.position;
 
         if (!IsShieldActive)
         {
@@ -393,6 +412,8 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
 
         Vector3 direction = (jugador.transform.position - transform.position).normalized;
         GameObject bala = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        BulletEnemy sourceBullet = bala.GetComponent<BulletEnemy>();
+        if (sourceBullet != null) sourceBullet.attackerDisplayName = "Astro Strider";
         Rigidbody2D rbBullet = bala.GetComponent<Rigidbody2D>();
 
         if (rbBullet != null)

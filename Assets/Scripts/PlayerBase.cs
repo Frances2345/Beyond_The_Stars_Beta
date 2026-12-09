@@ -15,6 +15,7 @@ public class Player1 : MonoBehaviour, IDamageable
     public event Action<int, int> OnMonoliumCountChanged;
     public event Action<int, int> OnHealthPackChanged;
     public event Action OnDied;
+    public string LastAttackerName { get; private set; } = "desconocido";
 
     public InputSystem_Actions inputs;
     private Vector2 moveInput;
@@ -26,6 +27,7 @@ public class Player1 : MonoBehaviour, IDamageable
     public int MonoliumCountValue => MonoliumCount;
 
     public float maxHealth = 500f;
+    [Range(0f, 0.9f)] public float damageReduction = 0.5f;
 
     private float _currentHealth;
     public float currentHealth
@@ -77,6 +79,11 @@ public class Player1 : MonoBehaviour, IDamageable
     public bool bulletsUpgraded = false;
     public float bulletUpgradeSize = 1.25f;
     public float bulletUpgradeDamageMultiplier = 1.5f;
+    [SerializeField] private float bulletUpgradeFireInterval = 0.25f;
+    private float nextFireTime;
+    private int trooperUpgradeLevel;
+    public int TrooperUpgradeLevel => trooperUpgradeLevel;
+    private float bulletKnockback;
     [SerializeField] private float trooperBulletScale = 1.7f;
     private bool trooperPatternUnlocked;
     private int nextFirePoint;
@@ -88,6 +95,17 @@ public class Player1 : MonoBehaviour, IDamageable
     private bool chargeUnlocked, charging;
     private float chargeTimer;
     private GameObject chargeVisual;
+
+    [Header("Tecnología de invisibilidad")]
+    [SerializeField] private float invisibilityCooldown = 30f;
+    [SerializeField] private float invisibilityDurationSingle = 10f;
+    [SerializeField] private float invisibilityDurationDouble = 25f;
+    private int invisibilityUpgradeCount;
+    private float invisibilityStartedAt;
+    private float invisibilityReadyAt;
+    private SpriteRenderer[] playerRenderers;
+    private float[] originalSpriteAlpha;
+    public bool IsInvisible { get; private set; }
 
     private Collider2D playerCollider;
 
@@ -124,6 +142,9 @@ public class Player1 : MonoBehaviour, IDamageable
         movementAudio.loop = true;
 
         playerCollider = GetComponent<Collider2D>();
+        playerRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+        originalSpriteAlpha = new float[playerRenderers.Length];
+        for (int i = 0; i < playerRenderers.Length; i++) originalSpriteAlpha[i] = playerRenderers[i].color.a;
         if (playerCollider == null)
         {
             Debug.Log("Se necesita un collider en el mismo objeto");
@@ -150,13 +171,20 @@ public class Player1 : MonoBehaviour, IDamageable
             return;
         }
 
-        currentHealth -= amount;
+        CancelInvisibility();
+        float finalDamage = Mathf.Max(0f, amount) * (1f - damageReduction);
+        currentHealth -= finalDamage;
         Debug.Log("Fuiste herido. Vida restante " + currentHealth + " .");
 
         if (currentHealth <= 0)
         {
             Die();
         }
+    }
+
+    public void SetLastAttacker(string attackerName)
+    {
+        if (!string.IsNullOrWhiteSpace(attackerName)) LastAttackerName = attackerName;
     }
 
     private void OnEnable()
@@ -223,6 +251,7 @@ public class Player1 : MonoBehaviour, IDamageable
 
     private void OnDash(InputAction.CallbackContext context)
     {
+        CancelInvisibility();
         Debug.LogWarning("Esta dasheando");
 
         if (!isDashing && !isOnCooldown)
@@ -320,10 +349,12 @@ public class Player1 : MonoBehaviour, IDamageable
 
     private void Shoot()
     {
-        if (bulletPrefab == null)
+        CancelInvisibility();
+        if (bulletPrefab == null || Time.time < nextFireTime)
         {
             return;
         }
+        nextFireTime = Time.time + bulletUpgradeFireInterval;
 
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0f;
@@ -363,6 +394,7 @@ public class Player1 : MonoBehaviour, IDamageable
             if (bulletPlayer != null)
             {
                 bulletPlayer.SetDamage(bulletPlayer.DamageAmount * bulletUpgradeDamageMultiplier);
+                bulletPlayer.SetKnockback(bulletKnockback);
             }
         }
 
@@ -381,11 +413,58 @@ public class Player1 : MonoBehaviour, IDamageable
 
     public void UpgradeBullets()
     {
+        trooperUpgradeLevel = Mathf.Min(3, trooperUpgradeLevel + 1);
         bulletsUpgraded = true;
         trooperPatternUnlocked = true;
+        if (trooperUpgradeLevel == 1) { bulletUpgradeDamageMultiplier = 1.5f; bulletKnockback = 0f; }
+        else if (trooperUpgradeLevel == 2) { bulletUpgradeDamageMultiplier = 1.7f; bulletUpgradeFireInterval = 0.22f; bulletKnockback = 2f; }
+        else { bulletUpgradeDamageMultiplier = 2.5f; bulletUpgradeFireInterval = 0.20f; bulletKnockback = 3f; }
     }
 
     public void UnlockChargedShot() => chargeUnlocked = true;
+
+    public void UnlockInvisibility()
+    {
+        invisibilityUpgradeCount = Mathf.Min(2, invisibilityUpgradeCount + 1);
+        Debug.Log("Mejora de invisibilidad: " + invisibilityUpgradeCount + "/2");
+    }
+
+    private void UpdateInvisibility()
+    {
+        if (Keyboard.current == null) return;
+        bool holdingX = Keyboard.current.xKey.isPressed;
+        if (!holdingX)
+        {
+            if (IsInvisible) CancelInvisibility();
+            return;
+        }
+        if (invisibilityUpgradeCount <= 0 || Time.time < invisibilityReadyAt) return;
+        if (!IsInvisible)
+        {
+            IsInvisible = true;
+            invisibilityStartedAt = Time.time;
+            SetPlayerAlpha(0.18f);
+        }
+        float duration = invisibilityUpgradeCount >= 2 ? invisibilityDurationDouble : invisibilityDurationSingle;
+        if (Time.time - invisibilityStartedAt >= duration) CancelInvisibility();
+    }
+
+    public void CancelInvisibility()
+    {
+        if (!IsInvisible) return;
+        IsInvisible = false;
+        invisibilityReadyAt = Time.time + invisibilityCooldown;
+        if (playerRenderers == null) return;
+        for (int i = 0; i < playerRenderers.Length; i++)
+            if (playerRenderers[i] != null) { Color c = playerRenderers[i].color; c.a = originalSpriteAlpha[i]; playerRenderers[i].color = c; }
+    }
+
+    private void SetPlayerAlpha(float multiplier)
+    {
+        if (playerRenderers == null) return;
+        for (int i = 0; i < playerRenderers.Length; i++)
+            if (playerRenderers[i] != null) { Color c = playerRenderers[i].color; c.a = originalSpriteAlpha[i] * multiplier; playerRenderers[i].color = c; }
+    }
 
     private void OnFireReleased(InputAction.CallbackContext context)
     {
@@ -412,6 +491,7 @@ public class Player1 : MonoBehaviour, IDamageable
 
     private void Update()
     {
+        UpdateInvisibility();
         if (chargeUnlocked && Mouse.current != null && Mouse.current.leftButton.isPressed)
         {
             charging = true;

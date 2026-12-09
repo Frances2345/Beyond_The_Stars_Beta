@@ -81,18 +81,24 @@ public class BulletPlayer : MonoBehaviour, IAttackable
 
         if (target != null)
         {
+            float damage = DamageAmount;
+            // El nivel máximo está afinado para atravesar la armadura del Astro Trooper de un disparo.
+            if (Player1.Instance != null && Player1.Instance.TrooperUpgradeLevel >= 3 && collision.GetComponent<AstroTrooper>() != null)
+                damage *= 3f;
             if (knockbackForce > 0f)
             {
-                Player1.Instance?.ApplyKnockback(((Vector2)collision.transform.position - (Vector2)transform.position).normalized, knockbackForce);
+                Rigidbody2D targetBody = collision.attachedRigidbody;
+                if (targetBody != null)
+                    targetBody.AddForce(((Vector2)collision.transform.position - (Vector2)transform.position).normalized * knockbackForce, ForceMode2D.Impulse);
             }
             ISplitForceDamageable splitTarget = collision.GetComponent<ISplitForceDamageable>();
             if (splitTarget != null)
             {
-                splitTarget.TakeDamage(DamageAmount, splitForceMultiplier);
+                splitTarget.TakeDamage(damage, splitForceMultiplier);
             }
             else
             {
-                target.TakeDamage(DamageAmount);
+                target.TakeDamage(damage);
             }
 
             Destroy(gameObject);

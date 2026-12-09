@@ -35,6 +35,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 100007}
+  - {fileID: 100014}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &100002
@@ -181,8 +182,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e347bf3c990490955d1a878891c13b54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 500
-  maxShield: 1000
+  maxHealth: 2000
+  maxShield: 3000
   scoreValue: 1500
   regenerateShield: 0
   regenCooldownTime: 8
@@ -193,7 +194,7 @@ MonoBehaviour:
   avoidanceDistance: 12
   avoidanceRadius: 5
   initialWaitTime: 2
-  detectionRange: 30
+  detectionRange: 370
   chargeDuration: 14
   postShotPause: 2
   waveMaxRadius: 230
@@ -209,6 +210,7 @@ MonoBehaviour:
   immuneToDemolisherWaves: 1
   spriteRenderer: {fileID: 100008}
   spriteToRotate: {fileID: 100007}
+  firePoint: {fileID: 100014}
   foundYouFrames:
   - {fileID: -2797896808719417190, guid: ca76d6eb04149874ca6c0435e0ddaa1a, type: 3}
   - {fileID: 3544416960865797932, guid: ca76d6eb04149874ca6c0435e0ddaa1a, type: 3}
@@ -488,7 +490,7 @@ Transform:
   m_GameObject: {fileID: 100009}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.99, y: -1.085, z: 0}
+  m_LocalPosition: {x: 0.017, y: -0.009, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -553,3 +555,34 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &100013
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 100014}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &100014
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100013}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

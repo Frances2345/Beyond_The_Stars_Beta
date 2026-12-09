@@ -35,6 +35,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
     public float moveSpeed = 2f;
     public float bulletSpeed = 8f;
     public float fireRate = 0.6f;
+    [Range(0f, 1f)] public float markedChance = 0.4f;
     private int nextFirePoint;
     public float attackRange = 5f;
     public float WaitTime = 2f;
@@ -113,6 +114,10 @@ public class AstroTrooper : MonoBehaviour, IDamageable
     public float retreatDuration = 0.5f;
     public float retreatCooldown = 1f;
     private bool isRetreating = false;
+    private Coroutine dashRoutine;
+    private Vector2 lastKnownPlayerPosition;
+    private Vector2 searchTarget;
+    private float nextSearchTargetTime;
 
     // ----------------------------
     // ESTADO
@@ -144,6 +149,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
             Debug.LogWarning("No se encontró el jugador de tag 'Player'");
             enabled = false;
         }
+        if (jugador != null) lastKnownPlayerPosition = jugador.transform.position;
 
         if (spriteToRotate == null)
         {
@@ -167,6 +173,19 @@ public class AstroTrooper : MonoBehaviour, IDamageable
     {
         if (jugador == null || !IsAlive)
             return;
+
+        if (Player1.Instance != null && Player1.Instance.IsInvisible)
+        {
+            if (isDashing || isRetreating)
+            {
+                StopAllCoroutines(); dashRoutine = null; isDashing = false; isRetreating = false; canDash = true;
+                rb.linearVelocity = Vector2.zero;
+                if (trooperCollider != null) { Collider2D pc = jugador.GetComponent<Collider2D>(); if (pc != null) Physics2D.IgnoreCollision(trooperCollider, pc, false); }
+            }
+            PatrolWhilePlayerInvisible();
+            return;
+        }
+        lastKnownPlayerPosition = jugador.transform.position;
 
         HandleLookAtPlayer();
 
@@ -266,12 +285,25 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         if (canDash)
         {
             rb.linearVelocity = Vector2.zero;
-            StartCoroutine(DoDash());
+            dashRoutine = StartCoroutine(DoDash());
         }
         else
         {
             rb.linearVelocity = Vector2.zero;
         }
+    }
+
+    private void PatrolWhilePlayerInvisible()
+    {
+        if (rb == null) return;
+        if (Time.time >= nextSearchTargetTime || Vector2.Distance(transform.position, searchTarget) < 2f)
+        {
+            Vector2 offset = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(12f, 38f);
+            searchTarget = lastKnownPlayerPosition + offset;
+            nextSearchTargetTime = Time.time + UnityEngine.Random.Range(1.5f, 3f);
+        }
+        Vector2 direction = searchTarget - (Vector2)transform.position;
+        rb.linearVelocity = direction.sqrMagnitude > 1f ? direction.normalized * Mathf.Max(moveSpeed, 5f) : Vector2.zero;
     }
 
     // ----------------------------
@@ -393,6 +425,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
                     if (playerHit != null)
                     {
                         hitPlayerThisDash = true;
+                        playerHit.SetLastAttacker("Astro Trooper");
                         playerHit.TakeDamage(dashDamage);
                         playerHit.ApplyKnockback(dir, dashKnockbackForce);
                     }
@@ -499,6 +532,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         BulletEnemy bulletScript = bala.GetComponent<BulletEnemy>();
         if (bulletScript != null)
         {
+            bulletScript.attackerDisplayName = "Astro Trooper";
             bulletScript.shieldDamage = shieldDamage;
         }
     }
@@ -556,6 +590,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         rb.linearVelocity = Vector2.zero;
 
         isDashing = false;
+        dashRoutine = null;
 
         // Restaurar colisiones con el jugador
         if (trooperCollider != null && jugador != null)
@@ -592,8 +627,13 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         Player1 player = collision.gameObject.GetComponent<Player1>();
         if (player == null) return;
 
+        float threatScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0f;
+        float threatBonus = Mathf.Clamp01(threatScore / 1000f) * 0.5f;
+        if (UnityEngine.Random.value < Mathf.Clamp01(markedChance + threatBonus)) AstroAlerts.PositionCompromised();
+
         hitPlayerThisDash = true;
 
+        player.SetLastAttacker("Astro Trooper");
         player.TakeDamage(dashDamage);
 
         Vector2 dashDirection = rb.linearVelocity.normalized;

@@ -8,6 +8,7 @@ public class BulletEnemy : MonoBehaviour, IAttackable
     [SerializeField] private float splitForceMultiplier = 0.5f;
 
     public float knockbackForce = 0f;
+    public string attackerDisplayName = "Astro";
 
     [Header("Interaccion con el escudo del jugador")]
     public float shieldDamage = 5f;
@@ -77,6 +78,7 @@ public class BulletEnemy : MonoBehaviour, IAttackable
         if (shield != null && shield.IsBlocking)
         {
             consumed = true;
+            if (Player1.Instance != null) Player1.Instance.CancelInvisibility();
             shield.OnBulletHit(this);
             Destroy(gameObject);
             return;
@@ -87,6 +89,8 @@ public class BulletEnemy : MonoBehaviour, IAttackable
         if (target != null && collision.CompareTag("Player"))
         {
             consumed = true;
+            Player1 player = collision.GetComponent<Player1>();
+            if (player != null) player.SetLastAttacker(attackerDisplayName);
             target.TakeDamage(DamageAmount);
             ApplyKnockback(collision);
             Destroy(gameObject);

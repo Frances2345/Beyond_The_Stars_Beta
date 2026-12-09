@@ -60,6 +60,8 @@ public class AstroDemolisher : MonoBehaviour, IDamageable, IDefendable
     [Header("Animacion")]
     public SpriteRenderer spriteRenderer;
     public Transform spriteToRotate;
+    [Header("Punto de salida de la onda")]
+    public Transform firePoint;
     public Sprite[] foundYouFrames;
     public Sprite[] attackFrames;
     public float foundYouFrameRate = 12f;
@@ -443,7 +445,7 @@ public class AstroDemolisher : MonoBehaviour, IDamageable, IDefendable
         IsShooting = true;
 
         GameObject waveObject = new GameObject("AstroDemolisherShockwave");
-        waveObject.transform.position = transform.position;
+        waveObject.transform.position = firePoint != null ? firePoint.position : transform.position;
 
         AstroDemolisherWave wave = waveObject.AddComponent<AstroDemolisherWave>();
         wave.Initialize(

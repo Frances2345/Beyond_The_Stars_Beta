@@ -254,10 +254,11 @@ MonoBehaviour:
   - {fileID: 200004}
   shieldDamage: 10
   technologyPickupPrefab: {fileID: 900000, guid: da06f4e5b7c829130d4e5f60718293a4, type: 3}
-  technologyDropChance: 0.25
+  technologyDropChance: 0.372
   moveSpeed: 70
   bulletSpeed: 45
   fireRate: 0.6
+  markedChance: 0.664
   attackRange: 60
   WaitTime: 0.5
   spriteToRotate: {fileID: 1720103089067065782}

@@ -199,6 +199,7 @@ MonoBehaviour:
   bulletsUpgraded: 0
   bulletUpgradeSize: 1.25
   bulletUpgradeDamageMultiplier: 1.5
+  damageReduction: 0.5
   speed: 24
   rb: {fileID: 1738022907}
   knockbackDuration: 0.15
