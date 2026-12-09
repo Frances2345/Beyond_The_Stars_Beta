@@ -15,7 +15,7 @@ public class AstroSpecialist : MonoBehaviour, IDamageable
     public Animator AstroSpecialistAnimator;
 
     //----------------
-    [SerializeField] private float maxHealth = 140f;
+    [SerializeField] private float maxHealth = 1600f;
     private float currentHealth;
     public int scoreValue = 100;
 
@@ -120,6 +120,17 @@ public class AstroSpecialist : MonoBehaviour, IDamageable
                 enabled = false;
             }
         }
+    }
+
+    private void OnEnable()
+    {
+        isDashing = false;
+        isBusy = false;
+        canDash = true;
+        IsCharging = false;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        SetSpriteAlpha(1f);
+        if (invisibilityTrail != null) invisibilityTrail.emitting = false;
     }
 
     void Update()

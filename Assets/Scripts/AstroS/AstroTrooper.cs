@@ -157,6 +157,22 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         }
     }
 
+    private void OnEnable()
+    {
+        isDashing = false;
+        isRetreating = false;
+        canDash = true;
+        dashRoutine = null;
+        currentMode = CombatMode.Shooting;
+        dashCount = 0;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (trooperCollider != null && jugador != null)
+        {
+            Collider2D playerCollider = jugador.GetComponent<Collider2D>();
+            if (playerCollider != null) Physics2D.IgnoreCollision(trooperCollider, playerCollider, false);
+        }
+    }
+
     public void TakeDamage(float amount)
     {
         if (!IsAlive) return;
@@ -425,6 +441,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
                     if (playerHit != null)
                     {
                         hitPlayerThisDash = true;
+                        TryApplyMarked(playerHit);
                         playerHit.SetLastAttacker("Astro Trooper");
                         playerHit.TakeDamage(dashDamage);
                         playerHit.ApplyKnockback(dir, dashKnockbackForce);
@@ -627,9 +644,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         Player1 player = collision.gameObject.GetComponent<Player1>();
         if (player == null) return;
 
-        float threatScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0f;
-        float threatBonus = Mathf.Clamp01(threatScore / 1000f) * 0.5f;
-        if (UnityEngine.Random.value < Mathf.Clamp01(markedChance + threatBonus)) AstroAlerts.PositionCompromised();
+        TryApplyMarked(player);
 
         hitPlayerThisDash = true;
 
@@ -653,6 +668,15 @@ public class AstroTrooper : MonoBehaviour, IDamageable
                 Physics2D.IgnoreCollision(trooperCollider, playerCol, false);
             }
         }
+    }
+
+    private void TryApplyMarked(Player1 player)
+    {
+        if (player == null) return;
+        float threatScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0f;
+        float threatBonus = Mathf.Clamp01(threatScore / 1000f) * 0.5f;
+        if (UnityEngine.Random.value < Mathf.Clamp01(markedChance + threatBonus))
+            AstroAlerts.PositionCompromised();
     }
 
     // ----------------------------

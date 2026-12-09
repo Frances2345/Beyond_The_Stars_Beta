@@ -63916,10 +63916,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 354262727}
     - target: {fileID: 2005509839249557489, guid: f1f7e3a2e3454164f9d7e84e77f75564, type: 3}
-      propertyPath: maxHealth
-      value: 320
-      objectReference: {fileID: 0}
-    - target: {fileID: 2005509839249557489, guid: f1f7e3a2e3454164f9d7e84e77f75564, type: 3}
       propertyPath: visionRange
       value: 60
       objectReference: {fileID: 0}
@@ -64089,5 +64085,6 @@ SceneRoots:
   - {fileID: 457047972}
   - {fileID: 830067029}
   - {fileID: 2070019167}
+
 
 

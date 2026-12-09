@@ -2,6 +2,7 @@
 using TMPro;
 using System.Collections;
 using UnityEngine.UI;
+using System;
 
 /// <summary>Small runtime HUD for temporary Astro threat warnings.</summary>
 public class AstroAlerts : MonoBehaviour
@@ -11,6 +12,7 @@ public class AstroAlerts : MonoBehaviour
     private RectTransform panel;
     private Coroutine activeNotice;
     private float markedUntil;
+    public static event Action OnPlayerMarked;
 
     public static void SpyDetected() => EnsureInstance()?.Show("ESPIA DETECTADO", new Color(0.25f, 0.9f, 1f, 0.85f), 1.5f, true);
     public static void PositionCompromised()
@@ -19,6 +21,7 @@ public class AstroAlerts : MonoBehaviour
         if (ui == null) return;
         ui.markedUntil = Time.time + 3f;
         ui.Show("TU POSICION HA SIDO COMPROMETIDA", new Color(1f, 0.3f, 0.3f, 0.72f), 3f, false);
+        OnPlayerMarked?.Invoke();
     }
     public static bool IsPlayerMarked => instance != null && Time.time < instance.markedUntil;
 

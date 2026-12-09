@@ -22,6 +22,8 @@ public class PlayerShield : MonoBehaviour
     public float forwardOffset = 0f;
     public float verticalOffset = 2.5f;
     public int sortingOrder = 5;
+    [Tooltip("Punto hijo del Player usado como origen y centro del escudo.")]
+    public Transform shieldOrigin;
 
     public bool IsBlocking => isBlocking && currentHealth > 0f;
     public bool IsBroken => currentHealth <= 0f;
@@ -38,6 +40,7 @@ public class PlayerShield : MonoBehaviour
     void Awake()
     {
         player = GetComponent<Player1>();
+        if (shieldOrigin == null) shieldOrigin = transform.Find("ShieldOrigin");
         currentHealth = maxHealth;
         cam = Camera.main;
         BuildVisual();
@@ -91,7 +94,6 @@ public class PlayerShield : MonoBehaviour
         if (canBlock)
         {
             regenTimer = 0f;
-            AimAtMouse();
         }
         else if (regenerate && currentHealth < maxHealth)
         {
@@ -101,17 +103,25 @@ public class PlayerShield : MonoBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        if (isBlocking) AimAtMouse();
+    }
+
     void AimAtMouse()
     {
         if (visual == null || cam == null) return;
 
         Vector3 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
-        Vector2 dir = (Vector2)mouseWorld - (Vector2)transform.position;
+        Vector3 origin = shieldOrigin != null
+            ? shieldOrigin.position
+            : transform.TransformPoint(new Vector3(0f, verticalOffset, 0f));
+        Vector2 dir = (Vector2)mouseWorld - (Vector2)origin;
         if (dir.sqrMagnitude < 0.0001f) return;
 
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         visual.transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
-        visual.transform.position = (Vector2)transform.position + dir.normalized * forwardOffset + Vector2.up * verticalOffset;
+        visual.transform.position = origin + (Vector3)(dir.normalized * forwardOffset);
     }
 
     public void OnBulletHit(BulletEnemy bullet)

@@ -101,6 +101,16 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
         }
     }
 
+    private void OnEnable()
+    {
+        IsCharging = false;
+        IsShooting = false;
+        currentMode = StriderMode.Repositioning;
+        repositionTimer = 0f;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (jugador != null) StartRepositioning();
+    }
+
     public void TakeDamage(float amount, bool isCritical)
     {
         float finalDamage = amount;

@@ -21,8 +21,14 @@ public class ScoreUI : MonoBehaviour
 
     private static string GetThreatLevel(int score)
     {
+        if (score >= 1000) return "Máximo";
+        if (score >= 700) return "Apocalíptico";
+        if (score >= 450) return "Crítico";
+        if (score >= 250) return "Extremo";
+        if (score >= 150) return "Muy alto";
         if (score >= 100) return "Alto";
         if (score >= 60) return "Medio";
+        if (score >= 45) return "Medio alto";
         if (score >= 30) return "Medio bajo";
         if (score >= 15) return "Bajo";
         return "Muy bajo";

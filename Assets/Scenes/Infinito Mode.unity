@@ -1,4 +1,4 @@
-﻿%YAML 1.1
+%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!29 &1
 OcclusionCullingSettings:
@@ -5464,8 +5464,11 @@ MonoBehaviour:
   astroSpecialistCooldown: 9
   astroStriderPrefab: {fileID: 736978574}
   astroStriderCooldown: 20
+  astroInterceptorPrefab: {fileID: 741314503951731178, guid: 9ca6ccc5fbf94bbc969811516b587357, type: 3}
+  astroInterceptorUnlockScore: 150
+  astroInterceptorCooldown: 14
   astroDemolisherPrefab: {fileID: 100000, guid: f51f664c783df4f4586cc23938252157, type: 3}
-  astroDemolisherSpawnScore: 47
+  astroDemolisherSpawnScore: 45
   spawnAstroDemolisherOnce: 1
 --- !u!1 &990242825
 GameObject:
@@ -64135,10 +64138,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 354262727}
     - target: {fileID: 2005509839249557489, guid: f1f7e3a2e3454164f9d7e84e77f75564, type: 3}
-      propertyPath: maxHealth
-      value: 1200
-      objectReference: {fileID: 0}
-    - target: {fileID: 2005509839249557489, guid: f1f7e3a2e3454164f9d7e84e77f75564, type: 3}
       propertyPath: visionRange
       value: 60
       objectReference: {fileID: 0}
@@ -64283,4 +64282,5 @@ SceneRoots:
   - {fileID: 830067029}
   - {fileID: 2070019167}
   - {fileID: 900000002}
+
 

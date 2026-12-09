@@ -29,18 +29,25 @@ public class GameManager : MonoBehaviour
     public GameObject astroStriderPrefab;
     public float astroStriderCooldown = 10f;
 
-    [Header("AstroDemolisher (nivel de amenaza medio)")]
+    [Header("Astro Interceptor (amenaza alta)")]
+    public GameObject astroInterceptorPrefab;
+    public int astroInterceptorUnlockScore = 150;
+    public float astroInterceptorCooldown = 14f;
+
+    [Header("AstroDemolisher (nivel de amenaza medio alto)")]
     public GameObject astroDemolisherPrefab;
-    [Tooltip("Nivel de amenaza (puntaje) minimo para que aparezca. Medio = 60.")]
-    public int astroDemolisherSpawnScore = 60;
+    [Tooltip("Nivel de amenaza (puntaje) minimo para que aparezca. Medio alto = 45.")]
+    public int astroDemolisherSpawnScore = 45;
     public bool spawnAstroDemolisherOnce = true;
 
     private float astroTrooperTimer;
     private float astroSpecialistTimer;
     private float astroStriderTimer;
+    private float astroInterceptorTimer;
     private Transform player;
     private Camera cachedCamera;
     private bool astroDemolisherSpawned;
+    private GameObject activeDemolisher;
 
     void Awake()
     {
@@ -66,6 +73,7 @@ public class GameManager : MonoBehaviour
         DisableTemplate(astroSpecialistPrefab);
         DisableTemplate(astroStriderPrefab);
         DisableTemplate(astroDemolisherPrefab);
+        DisableTemplate(astroInterceptorPrefab);
     }
 
     private void DisableTemplate(GameObject template)
@@ -107,7 +115,7 @@ public class GameManager : MonoBehaviour
         if (score < astroDemolisherSpawnScore) return;
 
         astroDemolisherSpawned = true;
-        SpawnEnemy(astroDemolisherPrefab);
+        activeDemolisher = SpawnEnemy(astroDemolisherPrefab);
         Debug.Log("El nivel de amenaza es medio. ¡Ha aparecido el AstroDemolisher!");
     }
 
@@ -148,6 +156,13 @@ public class GameManager : MonoBehaviour
 
         int currentScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0;
 
+        // Evita que entren enemigos mientras el AstroDemolisher siga vivo.
+        if (activeDemolisher != null)
+        {
+            if (activeDemolisher.activeInHierarchy) return;
+            activeDemolisher = null;
+        }
+
         SpawnByTimer(ref astroTrooperTimer, astroTrooperCooldown, astroTrooperPrefab);
 
         if (!useScoreSpawnProgression || currentScore >= astroSpecialistUnlockScore)
@@ -167,6 +182,15 @@ public class GameManager : MonoBehaviour
         {
             astroStriderTimer = 0f;
         }
+
+        if (!useScoreSpawnProgression || currentScore >= astroInterceptorUnlockScore)
+        {
+            SpawnInterceptorByTimer();
+        }
+        else
+        {
+            astroInterceptorTimer = 0f;
+        }
     }
 
     private void SpawnByTimer(ref float timer, float cooldown, GameObject enemyPrefab)
@@ -184,10 +208,24 @@ public class GameManager : MonoBehaviour
         SpawnEnemy(enemyPrefab);
     }
 
-    private void SpawnEnemy(GameObject enemyPrefab)
+    private void SpawnInterceptorByTimer()
+    {
+        if (astroInterceptorPrefab == null || astroInterceptorCooldown <= 0f)
+        {
+            astroInterceptorTimer = 0f;
+            return;
+        }
+
+        astroInterceptorTimer += Time.deltaTime;
+        if (astroInterceptorTimer < astroInterceptorCooldown) return;
+        astroInterceptorTimer = 0f;
+        SpawnEnemy(astroInterceptorPrefab, true);
+    }
+
+    private GameObject SpawnEnemy(GameObject enemyPrefab, bool onlyOpenZones = false)
     {
         Camera cam = cachedCamera != null ? cachedCamera : (cachedCamera = Camera.main);
-        if (cam == null) return;
+        if (cam == null || enemyPrefab == null) return null;
 
         float halfHeight = cam.orthographicSize;
         float halfWidth = cam.aspect * halfHeight;
@@ -198,25 +236,44 @@ public class GameManager : MonoBehaviour
         float yMin = camCenter.y - halfHeight - distanciaExtra;
         float yMax = camCenter.y + halfHeight + distanciaExtra;
 
-        Vector3 spawnPos;
-        switch (Random.Range(0, 4))
+        Vector3 spawnPos = Vector3.zero;
+        bool foundOpenZone = false;
+        InfinitoFieldManager fieldManager = onlyOpenZones ? FindFirstObjectByType<InfinitoFieldManager>() : null;
+        for (int attempt = 0; attempt < (onlyOpenZones ? 80 : 1); attempt++)
         {
-            case 0:
-                spawnPos = new Vector3(xMin, Random.Range(yMin, yMax), 0f);
+            switch (Random.Range(0, 4))
+            {
+                case 0: spawnPos = new Vector3(xMin, Random.Range(yMin, yMax), 0f); break;
+                case 1: spawnPos = new Vector3(xMax, Random.Range(yMin, yMax), 0f); break;
+                case 2: spawnPos = new Vector3(Random.Range(xMin, xMax), yMin, 0f); break;
+                default: spawnPos = new Vector3(Random.Range(xMin, xMax), yMax, 0f); break;
+            }
+
+            if (!onlyOpenZones || fieldManager == null || fieldManager.IsOpenZone(spawnPos))
+            {
+                foundOpenZone = true;
                 break;
-            case 1:
-                spawnPos = new Vector3(xMax, Random.Range(yMin, yMax), 0f);
+            }
+        }
+
+        if (onlyOpenZones && !foundOpenZone && fieldManager != null)
+        {
+            float searchRadius = Mathf.Max(fieldManager.chunkSize, Mathf.Max(halfWidth, halfHeight) + distanciaExtra);
+            for (int attempt = 0; attempt < 240; attempt++)
+            {
+                float angle = Random.Range(0f, Mathf.PI * 2f);
+                float radius = searchRadius + Random.Range(0f, fieldManager.chunkSize * 12f);
+                Vector2 candidate = (Vector2)camCenter + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                if (!fieldManager.IsOpenZone(candidate)) continue;
+                spawnPos = candidate;
+                foundOpenZone = true;
                 break;
-            case 2:
-                spawnPos = new Vector3(Random.Range(xMin, xMax), yMin, 0f);
-                break;
-            default:
-                spawnPos = new Vector3(Random.Range(xMin, xMax), yMax, 0f);
-                break;
+            }
         }
 
         GameObject clone = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
         clone.SetActive(true);
         Debug.Log("Ha llegado un " + enemyPrefab.name + " .");
+        return clone;
     }
 }

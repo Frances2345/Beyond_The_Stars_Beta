@@ -197,6 +197,19 @@ public class AstroDemolisher : MonoBehaviour, IDamageable, IDefendable
             return;
         }
 
+        float distanceToExplosionRange = Vector2.Distance(
+            firePoint != null ? firePoint.position : transform.position,
+            player.position);
+        if (distanceToExplosionRange > waveMaxRadius)
+        {
+            state = State.Arriving;
+            IsCharging = false;
+            IsShooting = false;
+            FacePlayer();
+            MaintainDistance();
+            return;
+        }
+
         switch (state)
         {
             case State.Arriving:

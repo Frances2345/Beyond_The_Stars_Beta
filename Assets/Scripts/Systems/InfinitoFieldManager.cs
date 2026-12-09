@@ -16,6 +16,13 @@ public class InfinitoFieldManager : MonoBehaviour
     public float spawnCheckInterval = 0.5f;
     public int maxActiveAsteroids = 220;
 
+    [Header("Densidad de zonas")]
+    public int worldSeed = 2481;
+    [Range(0, 100)] public int openZonePercent = 25;
+    [Range(0, 100)] public int sparseZonePercent = 45;
+    public int sparseMinAsteroids = 1;
+    public int sparseMaxAsteroids = 2;
+
     [Header("Activacion por vista de camara")]
     public float offscreenMargin = 8f;
     public float activationMargin = 12f;
@@ -31,11 +38,15 @@ public class InfinitoFieldManager : MonoBehaviour
     private readonly HashSet<Vector2Int> generatedChunks = new HashSet<Vector2Int>();
     private readonly List<GameObject> spawnTemplates = new List<GameObject>();
     private readonly HashSet<GameObject> templateSet = new HashSet<GameObject>();
+    private readonly List<GameObject> knownEnemies = new List<GameObject>();
+    private readonly HashSet<GameObject> knownEnemySet = new HashSet<GameObject>();
     private float spawnTimer;
     private float manageTimer;
     private Camera cam;
     private float lastOrthoSize = -1f;
     private float lastAspect = -1f;
+
+    private enum ZoneDensity { Open, Sparse, Dense }
 
     void Awake()
     {
@@ -73,6 +84,13 @@ public class InfinitoFieldManager : MonoBehaviour
             GameObject p = GameObject.FindGameObjectWithTag("Player");
             if (p != null) player = p.transform;
         }
+        CacheCurrentlyActiveEnemies();
+        AstroAlerts.OnPlayerMarked += CallStoredEnemies;
+    }
+
+    private void OnDestroy()
+    {
+        AstroAlerts.OnPlayerMarked -= CallStoredEnemies;
     }
 
     void BuildTemplates()
@@ -210,7 +228,10 @@ public class InfinitoFieldManager : MonoBehaviour
 
     int GenerateChunk(Vector2Int cell, Rect chunkRect)
     {
-        int count = Random.Range(minAsteroidsPerChunk, maxAsteroidsPerChunk + 1);
+        ZoneDensity density = GetZoneDensity(cell);
+        int count = density == ZoneDensity.Open ? 0 : density == ZoneDensity.Sparse
+            ? Random.Range(sparseMinAsteroids, sparseMaxAsteroids + 1)
+            : Random.Range(minAsteroidsPerChunk, maxAsteroidsPerChunk + 1);
 
         float minX = chunkRect.xMin + chunkEdgePadding;
         float maxX = chunkRect.xMax - chunkEdgePadding;
@@ -229,6 +250,25 @@ public class InfinitoFieldManager : MonoBehaviour
 
         generatedChunks.Add(cell);
         return count;
+    }
+
+    public bool IsOpenZone(Vector2 worldPosition)
+    {
+        return GetZoneDensity(WorldToChunk(worldPosition)) == ZoneDensity.Open;
+    }
+
+    private ZoneDensity GetZoneDensity(Vector2Int cell)
+    {
+        unchecked
+        {
+            int hash = cell.x * 73856093 ^ cell.y * 19349663 ^ worldSeed * 83492791;
+            int roll = Mathf.Abs(hash % 100);
+            int openThreshold = Mathf.Clamp(openZonePercent, 0, 100);
+            int sparseThreshold = Mathf.Clamp(openThreshold + sparseZonePercent, openThreshold, 100);
+            if (roll < openThreshold) return ZoneDensity.Open;
+            if (roll < sparseThreshold) return ZoneDensity.Sparse;
+            return ZoneDensity.Dense;
+        }
     }
 
     int CountActiveAsteroids()
@@ -272,15 +312,43 @@ public class InfinitoFieldManager : MonoBehaviour
     void CullEnemies()
     {
         Rect keep = GetViewRect(enemyDespawnMargin);
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        foreach (GameObject e in enemies)
+        CacheCurrentlyActiveEnemies();
+        Vector2 playerPosition = player != null ? (Vector2)player.position : Vector2.zero;
+        for (int i = knownEnemies.Count - 1; i >= 0; i--)
         {
-            if (e == null) continue;
-            Vector2 pos = e.transform.position;
-            if (!keep.Contains(pos))
+            GameObject enemy = knownEnemies[i];
+            if (enemy == null)
             {
-                Destroy(e);
+                knownEnemySet.Remove(enemy);
+                knownEnemies.RemoveAt(i);
+                continue;
             }
+
+            // The Demolisher is a persistent threat and is never distance-culled.
+            if (enemy.GetComponent<AstroDemolisher>() != null) continue;
+
+            Vector2 pos = enemy.transform.position;
+            if (enemy.activeSelf && !keep.Contains(pos)) enemy.SetActive(false);
+            else if (!enemy.activeSelf && keep.Contains(pos)) enemy.SetActive(true);
+        }
+    }
+
+    private void CacheCurrentlyActiveEnemies()
+    {
+        GameObject[] activeEnemies = GameObject.FindGameObjectsWithTag("Enemy");
+        foreach (GameObject enemy in activeEnemies)
+        {
+            if (enemy != null && knownEnemySet.Add(enemy)) knownEnemies.Add(enemy);
+        }
+    }
+
+    private void CallStoredEnemies()
+    {
+        CacheCurrentlyActiveEnemies();
+        foreach (GameObject enemy in knownEnemies)
+        {
+            if (enemy == null || enemy.activeSelf || enemy.GetComponent<AstroDemolisher>() != null) continue;
+            enemy.SetActive(true);
         }
     }
 }
