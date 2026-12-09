@@ -324,8 +324,8 @@ public class InfinitoFieldManager : MonoBehaviour
                 continue;
             }
 
-            // The Demolisher is a persistent threat and is never distance-culled.
-            if (enemy.GetComponent<AstroDemolisher>() != null) continue;
+            // Estos enemigos permanecen activos aunque salgan de la zona de culling.
+            if (enemy.GetComponent<AstroDemolisher>() != null || enemy.GetComponent<AstroDestructor>() != null) continue;
 
             Vector2 pos = enemy.transform.position;
             if (enemy.activeSelf && !keep.Contains(pos)) enemy.SetActive(false);
@@ -347,7 +347,7 @@ public class InfinitoFieldManager : MonoBehaviour
         CacheCurrentlyActiveEnemies();
         foreach (GameObject enemy in knownEnemies)
         {
-            if (enemy == null || enemy.activeSelf || enemy.GetComponent<AstroDemolisher>() != null) continue;
+            if (enemy == null || enemy.activeSelf || enemy.GetComponent<AstroDemolisher>() != null || enemy.GetComponent<AstroDestructor>() != null) continue;
             enemy.SetActive(true);
         }
     }

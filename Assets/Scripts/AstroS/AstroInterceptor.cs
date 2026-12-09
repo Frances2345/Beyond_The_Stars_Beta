@@ -17,9 +17,9 @@ public class AstroInterceptor : MonoBehaviour, IDamageable
     [Header("Movimiento y puntería")]
     public float maxHealth = 550f;
     public int scoreValue = 35;
-    public float approachSpeed = 48f;
-    public float passSpeed = 70f;
-    public float repositionSpeed = 42f;
+    public float approachSpeed = 96f;
+    public float passSpeed = 140f;
+    public float repositionSpeed = 84f;
     public float preferredDistance = 72f;
     public float distanceTolerance = 8f;
     public float passDistance = 90f;
@@ -27,7 +27,7 @@ public class AstroInterceptor : MonoBehaviour, IDamageable
     public float repositionMaxDistance = 105f;
     [Range(0f, 1f)] public float playerLead = 0.55f;
     public GameObject bulletPrefab;
-    public float bulletSpeed = 55f;
+    public float bulletSpeed = 110f;
     public float shieldDamage = 35f;
 
     private Transform player;

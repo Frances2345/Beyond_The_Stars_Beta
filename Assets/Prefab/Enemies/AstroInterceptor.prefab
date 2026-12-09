@@ -204,9 +204,9 @@ MonoBehaviour:
   bulletKnockback: 3
   maxHealth: 550
   scoreValue: 35
-  approachSpeed: 48
-  passSpeed: 70
-  repositionSpeed: 42
+  approachSpeed: 96
+  passSpeed: 140
+  repositionSpeed: 84
   preferredDistance: 72
   distanceTolerance: 8
   passDistance: 90
@@ -214,7 +214,7 @@ MonoBehaviour:
   repositionMaxDistance: 105
   playerLead: 0.55
   bulletPrefab: {fileID: 4536164769012720496, guid: c9f5e3d4a6b718029c3d4e5f60718293, type: 3}
-  bulletSpeed: 55
+  bulletSpeed: 110
   shieldDamage: 35
 --- !u!1 &810000001
 GameObject:

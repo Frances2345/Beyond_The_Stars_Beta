@@ -320,6 +320,8 @@ public class Player1 : MonoBehaviour, IDamageable
 
     private void OnDisable()
     {
+        if (inputs == null) return;
+
         inputs.Player.Move.started -= OnMove;
         inputs.Player.Move.started -= OnMoveStart;
 

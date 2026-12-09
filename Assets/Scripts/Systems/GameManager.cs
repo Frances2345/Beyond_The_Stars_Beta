@@ -22,17 +22,27 @@ public class GameManager : MonoBehaviour
 
     public GameObject astroTrooperPrefab;
     public float astroTrooperCooldown = 5f;
+    [Header("Frecuencia por amenaza")]
+    public int reduceBasicSpawnsAboveScore = 100;
+    [Min(1f)] public float astroTrooperCooldownMultiplierAtHighThreat = 1.6f;
 
     public GameObject astroSpecialistPrefab;
     public float astroSpecialistCooldown = 7f;
 
     public GameObject astroStriderPrefab;
     public float astroStriderCooldown = 10f;
+    [Min(1f)] public float astroStriderCooldownMultiplierAtHighThreat = 1.6f;
 
     [Header("Astro Interceptor (amenaza alta)")]
     public GameObject astroInterceptorPrefab;
     public int astroInterceptorUnlockScore = 150;
     public float astroInterceptorCooldown = 14f;
+
+    [Header("Astro Destructor (amenaza muy alta)")]
+    public GameObject astroDestructorPrefab;
+    public int astroDestructorUnlockScore = 250;
+    public float astroDestructorCooldown = 28f;
+    public bool spawnDestructorImmediatelyAtUnlock = true;
 
     [Header("AstroDemolisher (nivel de amenaza medio alto)")]
     public GameObject astroDemolisherPrefab;
@@ -44,6 +54,8 @@ public class GameManager : MonoBehaviour
     private float astroSpecialistTimer;
     private float astroStriderTimer;
     private float astroInterceptorTimer;
+    private float astroDestructorTimer;
+    private bool astroDestructorSpawnedOnce;
     private Transform player;
     private Camera cachedCamera;
     private bool astroDemolisherSpawned;
@@ -74,6 +86,7 @@ public class GameManager : MonoBehaviour
         DisableTemplate(astroStriderPrefab);
         DisableTemplate(astroDemolisherPrefab);
         DisableTemplate(astroInterceptorPrefab);
+        DisableTemplate(astroDestructorPrefab);
     }
 
     private void DisableTemplate(GameObject template)
@@ -163,7 +176,9 @@ public class GameManager : MonoBehaviour
             activeDemolisher = null;
         }
 
-        SpawnByTimer(ref astroTrooperTimer, astroTrooperCooldown, astroTrooperPrefab);
+        float trooperCooldown = astroTrooperCooldown * GetHighThreatCooldownMultiplier(currentScore, astroTrooperCooldownMultiplierAtHighThreat);
+        float striderCooldown = astroStriderCooldown * GetHighThreatCooldownMultiplier(currentScore, astroStriderCooldownMultiplierAtHighThreat);
+        SpawnByTimer(ref astroTrooperTimer, trooperCooldown, astroTrooperPrefab);
 
         if (!useScoreSpawnProgression || currentScore >= astroSpecialistUnlockScore)
         {
@@ -176,7 +191,7 @@ public class GameManager : MonoBehaviour
 
         if (!useScoreSpawnProgression || currentScore >= astroStriderUnlockScore)
         {
-            SpawnByTimer(ref astroStriderTimer, astroStriderCooldown, astroStriderPrefab);
+            SpawnByTimer(ref astroStriderTimer, striderCooldown, astroStriderPrefab);
         }
         else
         {
@@ -190,6 +205,23 @@ public class GameManager : MonoBehaviour
         else
         {
             astroInterceptorTimer = 0f;
+        }
+
+        if (!useScoreSpawnProgression || currentScore >= astroDestructorUnlockScore)
+        {
+            if (spawnDestructorImmediatelyAtUnlock && !astroDestructorSpawnedOnce && astroDestructorPrefab != null)
+            {
+                astroDestructorSpawnedOnce = SpawnEnemy(astroDestructorPrefab) != null;
+                astroDestructorTimer = 0f;
+            }
+            else
+            {
+                SpawnDestructorByTimer();
+            }
+        }
+        else
+        {
+            astroDestructorTimer = 0f;
         }
     }
 
@@ -208,6 +240,20 @@ public class GameManager : MonoBehaviour
         SpawnEnemy(enemyPrefab);
     }
 
+    private float GetHighThreatCooldownMultiplier(int score, float baseMultiplier)
+    {
+        if (score < reduceBasicSpawnsAboveScore) return 1f;
+
+        float tierMultiplier = 1f;
+        if (score >= 1000) tierMultiplier = 3.2f;
+        else if (score >= 700) tierMultiplier = 2.5f;
+        else if (score >= 450) tierMultiplier = 2f;
+        else if (score >= 250) tierMultiplier = 1.6f;
+        else if (score >= 150) tierMultiplier = 1.25f;
+
+        return Mathf.Max(1f, baseMultiplier) * tierMultiplier;
+    }
+
     private void SpawnInterceptorByTimer()
     {
         if (astroInterceptorPrefab == null || astroInterceptorCooldown <= 0f)
@@ -220,6 +266,20 @@ public class GameManager : MonoBehaviour
         if (astroInterceptorTimer < astroInterceptorCooldown) return;
         astroInterceptorTimer = 0f;
         SpawnEnemy(astroInterceptorPrefab, true);
+    }
+
+    private void SpawnDestructorByTimer()
+    {
+        if (astroDestructorPrefab == null || astroDestructorCooldown <= 0f)
+        {
+            astroDestructorTimer = 0f;
+            return;
+        }
+
+        astroDestructorTimer += Time.deltaTime;
+        if (astroDestructorTimer < astroDestructorCooldown) return;
+        astroDestructorTimer = 0f;
+        SpawnEnemy(astroDestructorPrefab);
     }
 
     private GameObject SpawnEnemy(GameObject enemyPrefab, bool onlyOpenZones = false)

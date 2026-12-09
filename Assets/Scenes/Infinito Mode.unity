@@ -2738,6 +2738,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameOverPanel: {fileID: 55945791}
+  causeOfDeathText: {fileID: 0}
 --- !u!1 &386477568
 GameObject:
   m_ObjectHideFlags: 0
@@ -5084,6 +5085,11 @@ MonoBehaviour:
   chunkEdgePadding: 6
   spawnCheckInterval: 0.5
   maxActiveAsteroids: 140
+  worldSeed: 2481
+  openZonePercent: 25
+  sparseZonePercent: 45
+  sparseMinAsteroids: 1
+  sparseMaxAsteroids: 2
   offscreenMargin: 8
   activationMargin: 12
   deactivationMargin: 64
@@ -5460,13 +5466,20 @@ MonoBehaviour:
   astroStriderUnlockScore: 10
   astroTrooperPrefab: {fileID: 766191529}
   astroTrooperCooldown: 4
+  reduceBasicSpawnsAboveScore: 100
+  astroTrooperCooldownMultiplierAtHighThreat: 1.6
   astroSpecialistPrefab: {fileID: 354262715}
   astroSpecialistCooldown: 9
   astroStriderPrefab: {fileID: 736978574}
   astroStriderCooldown: 20
+  astroStriderCooldownMultiplierAtHighThreat: 1.6
   astroInterceptorPrefab: {fileID: 741314503951731178, guid: 9ca6ccc5fbf94bbc969811516b587357, type: 3}
   astroInterceptorUnlockScore: 150
   astroInterceptorCooldown: 14
+  astroDestructorPrefab: {fileID: 100000, guid: c557eee174ff4c208f77b077734dd4ac, type: 3}
+  astroDestructorUnlockScore: 2
+  astroDestructorCooldown: 28
+  spawnDestructorImmediatelyAtUnlock: 1
   astroDemolisherPrefab: {fileID: 100000, guid: f51f664c783df4f4586cc23938252157, type: 3}
   astroDemolisherSpawnScore: 45
   spawnAstroDemolisherOnce: 1
@@ -64282,5 +64295,3 @@ SceneRoots:
   - {fileID: 830067029}
   - {fileID: 2070019167}
   - {fileID: 900000002}
-
-

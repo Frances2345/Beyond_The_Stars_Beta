@@ -22,6 +22,11 @@ public class BulletEnemy : MonoBehaviour, IAttackable
     public float DamageAmount => damageAmount;
     public float TimeDestroy = 5f;
 
+    public void SetDamageAmount(float amount)
+    {
+        damageAmount = Mathf.Max(0f, amount);
+    }
+
     [Header("Estela de energia")]
     public Color trailColor = new Color(1f, 0.55f, 0.12f, 0.85f);
     public float trailWidth = 0.6f;
