@@ -3,6 +3,8 @@ using TMPro;
 
 public class TechnologyPickup : MonoBehaviour
 {
+    public enum UpgradeKind { TrooperBullets, ChargedShot }
+    public UpgradeKind upgradeKind = UpgradeKind.TrooperBullets;
     public string message = "Tecnología encontrada";
     public float lifetime = 20f;
     public float bobAmplitude = 0.4f;
@@ -106,7 +108,8 @@ public class TechnologyPickup : MonoBehaviour
         }
 
         collected = true;
-        player.UpgradeBullets();
+        if (upgradeKind == UpgradeKind.TrooperBullets) player.UpgradeBullets();
+        else player.UnlockChargedShot();
 
         if (Level1SoundManager.Instance != null && Level1SoundManager.Instance.MonoliumCollectClip != null)
         {

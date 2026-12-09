@@ -77,6 +77,17 @@ public class Player1 : MonoBehaviour, IDamageable
     public bool bulletsUpgraded = false;
     public float bulletUpgradeSize = 1.25f;
     public float bulletUpgradeDamageMultiplier = 1.5f;
+    [SerializeField] private float trooperBulletScale = 1.7f;
+    private bool trooperPatternUnlocked;
+    private int nextFirePoint;
+    [Header("Disparo cargado")]
+    [SerializeField] private Transform chargeOrigin;
+    [SerializeField] private float chargeDuration = 2.2f;
+    [SerializeField] private float chargedDamageMultiplier = 4f;
+    [SerializeField] private float chargedKnockback = 240f;
+    private bool chargeUnlocked, charging;
+    private float chargeTimer;
+    private GameObject chargeVisual;
 
     private Collider2D playerCollider;
 
@@ -165,6 +176,7 @@ public class Player1 : MonoBehaviour, IDamageable
         inputs.Player.Dash.performed += OnDash;
 
         inputs.Player.Fire.performed += OnFire;
+        inputs.Player.Fire.canceled += OnFireReleased;
     }
 
     private void OnMoveStart(InputAction.CallbackContext context)
@@ -318,13 +330,15 @@ public class Player1 : MonoBehaviour, IDamageable
 
         if (firePoints != null && firePoints.Length > 0)
         {
-            foreach (Transform firePoint in firePoints)
+            if (bulletsUpgraded && trooperPatternUnlocked)
             {
-                if (firePoint != null)
+                for (int i = 0; i < firePoints.Length; i++)
                 {
-                    FireBullet(firePoint.position, mousePos);
+                    int index = (nextFirePoint + i) % firePoints.Length;
+                    if (firePoints[index] != null) { FireBullet(firePoints[index].position, mousePos); nextFirePoint = (index + 1) % firePoints.Length; break; }
                 }
             }
+            else foreach (Transform firePoint in firePoints) if (firePoint != null) FireBullet(firePoint.position, mousePos);
         }
         else
         {
@@ -344,7 +358,7 @@ public class Player1 : MonoBehaviour, IDamageable
 
         if (bulletsUpgraded)
         {
-            bullet.transform.localScale *= bulletUpgradeSize;
+            bullet.transform.localScale *= bulletUpgradeSize * (trooperPatternUnlocked ? trooperBulletScale : 1f);
             BulletPlayer bulletPlayer = bullet.GetComponent<BulletPlayer>();
             if (bulletPlayer != null)
             {
@@ -368,16 +382,60 @@ public class Player1 : MonoBehaviour, IDamageable
     public void UpgradeBullets()
     {
         bulletsUpgraded = true;
+        trooperPatternUnlocked = true;
+    }
+
+    public void UnlockChargedShot() => chargeUnlocked = true;
+
+    private void OnFireReleased(InputAction.CallbackContext context)
+    {
+        if (!chargeUnlocked || !charging) return;
+        charging = false;
+        FireChargedShot(Mathf.Clamp01(chargeTimer / chargeDuration));
+        chargeTimer = 0f;
+        if (chargeVisual != null) Destroy(chargeVisual);
+    }
+
+    private void FireChargedShot(float charge)
+    {
+        if (bulletPrefab == null) return;
+        Vector3 origin = chargeOrigin != null ? chargeOrigin.position : transform.position + transform.up * 0.6f;
+        Vector3 target = Camera.main != null ? Camera.main.ScreenToWorldPoint(Input.mousePosition) : origin + transform.up;
+        target.z = 0;
+        GameObject bullet = Instantiate(bulletPrefab, origin, Quaternion.identity);
+        bullet.transform.localScale = Vector3.Scale(bullet.transform.localScale, Vector3.Lerp(Vector3.one, new Vector3(5.6140466f, 6.2042823f, 1f), charge));
+        BulletPlayer script = bullet.GetComponent<BulletPlayer>();
+        if (script != null) { script.SetDamage(script.DamageAmount * Mathf.Lerp(1f, chargedDamageMultiplier, charge)); script.SetKnockback(chargedKnockback * charge); }
+        Rigidbody2D body = bullet.GetComponent<Rigidbody2D>();
+        if (body != null) body.linearVelocity = ((target-origin).normalized) * bulletSpeed;
     }
 
     private void Update()
     {
+        if (chargeUnlocked && Mouse.current != null && Mouse.current.leftButton.isPressed)
+        {
+            charging = true;
+            chargeTimer = Mathf.Min(chargeDuration, chargeTimer + Time.deltaTime);
+            if (chargeVisual == null) { chargeVisual = GameObject.CreatePrimitive(PrimitiveType.Sphere); chargeVisual.name = "Carga de disparo"; Destroy(chargeVisual.GetComponent<Collider>()); }
+            Vector3 origin = GetChargePosition();
+            chargeVisual.transform.position = origin;
+            float t = chargeTimer / chargeDuration;
+            chargeVisual.transform.localScale = Vector3.Lerp(Vector3.one * 0.2f, new Vector3(5.6140466f, 6.2042823f, 1f), t);
+        }
         if(Input.GetKeyDown(KeyCode.E))
         {
             UseHealthPack();
         }
 
         HandleStamina();
+    }
+
+    private Vector3 GetChargePosition()
+    {
+        if (chargeOrigin != null) return chargeOrigin.position;
+        if (firePoints != null && firePoints.Length >= 2 && firePoints[0] != null && firePoints[1] != null)
+            return (firePoints[0].position + firePoints[1].position) * 0.5f;
+        return transform.position + transform.up * 0.6f;
     }
 
     private void HandleStamina()

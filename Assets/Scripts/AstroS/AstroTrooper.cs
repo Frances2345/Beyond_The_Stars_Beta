@@ -34,7 +34,8 @@ public class AstroTrooper : MonoBehaviour, IDamageable
 
     public float moveSpeed = 2f;
     public float bulletSpeed = 8f;
-    public float fireRate = 1.5f;
+    public float fireRate = 0.6f;
+    private int nextFirePoint;
     public float attackRange = 5f;
     public float WaitTime = 2f;
 
@@ -463,12 +464,11 @@ public class AstroTrooper : MonoBehaviour, IDamageable
 
         if (firePoints != null && firePoints.Length > 0)
         {
-            foreach (Transform firePoint in firePoints)
+            // Alterna los cañones para que los proyectiles no se crucen al salir.
+            for (int i = 0; i < firePoints.Length; i++)
             {
-                if (firePoint != null)
-                {
-                    FireBullet(firePoint.position);
-                }
+                int index = (nextFirePoint + i) % firePoints.Length;
+                if (firePoints[index] != null) { FireBullet(firePoints[index].position); nextFirePoint = (index + 1) % firePoints.Length; break; }
             }
         }
         else
@@ -488,6 +488,7 @@ public class AstroTrooper : MonoBehaviour, IDamageable
         }
 
         GameObject bala = Instantiate(bulletPrefab, origin, Quaternion.identity);
+        bala.transform.localScale *= 1.3f;
         Rigidbody2D rbBullet = bala.GetComponent<Rigidbody2D>();
 
         if (rbBullet != null)

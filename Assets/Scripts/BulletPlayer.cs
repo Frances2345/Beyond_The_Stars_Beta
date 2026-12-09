@@ -7,6 +7,7 @@ public class BulletPlayer : MonoBehaviour, IAttackable
 
     // Cuánto empujan los fragmentos al romper un asteroide (más bajo = menos vuelo).
     [SerializeField] private float splitForceMultiplier = 0.7f;
+    [SerializeField] private float knockbackForce;
 
     public string IgnoreTag = "Player";
 
@@ -22,6 +23,8 @@ public class BulletPlayer : MonoBehaviour, IAttackable
     {
         damageAmount = Mathf.Max(0f, value);
     }
+
+    public void SetKnockback(float value) { knockbackForce = Mathf.Max(0f, value); }
 
     [SerializeField] private AudioClip shootSoundClip;
     private AudioSource audioSource;
@@ -78,6 +81,10 @@ public class BulletPlayer : MonoBehaviour, IAttackable
 
         if (target != null)
         {
+            if (knockbackForce > 0f)
+            {
+                Player1.Instance?.ApplyKnockback(((Vector2)collision.transform.position - (Vector2)transform.position).normalized, knockbackForce);
+            }
             ISplitForceDamageable splitTarget = collision.GetComponent<ISplitForceDamageable>();
             if (splitTarget != null)
             {

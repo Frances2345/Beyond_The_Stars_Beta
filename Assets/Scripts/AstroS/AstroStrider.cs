@@ -20,6 +20,7 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
 
     public bool IsAlive => currentHealth > 0;
     public event Action OnDied;
+    public GameObject technologyPickupPrefab;
 
     public GameObject bulletPrefab;
     private GameObject jugador;
@@ -438,6 +439,13 @@ public class AstroStrider : MonoBehaviour, IDamageable, IDefendable
         if (Level1SoundManager.Instance != null && Level1SoundManager.Instance.StriderDeath != null)
         {
             Level1SoundManager.Instance.PlayClip(Level1SoundManager.Instance.StriderDeath, transform.position);
+        }
+
+        if (technologyPickupPrefab != null)
+        {
+            GameObject pickup = Instantiate(technologyPickupPrefab, transform.position, Quaternion.identity);
+            TechnologyPickup tech = pickup.GetComponent<TechnologyPickup>();
+            if (tech != null) { tech.upgradeKind = TechnologyPickup.UpgradeKind.ChargedShot; tech.message = "Disparo cargado"; }
         }
 
         Destroy(gameObject);

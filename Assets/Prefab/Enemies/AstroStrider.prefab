@@ -38,6 +38,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2944294992273771610
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -56,6 +57,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -77,9 +80,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: b1d21454843a7e440a6fb0a5b928743d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -89,7 +94,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!61 &6147026155244457653
 BoxCollider2D:
@@ -190,7 +194,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 400
   scoreValue: 3
+  maxShield: 250
+  regenCooldownTime: 7
+  technologyPickupPrefab: {fileID: 900000, guid: da06f4e5b7c829130d4e5f60718293a4, type: 3}
   bulletPrefab: {fileID: 4536164769012720496, guid: 5e34e7aecf128334a931431d12bc669e, type: 3}
+  bulletBreaksShield: 1
+  bulletKnockbackOnShield: 1
   moveSpeed: 15
   bulletSpeed: 13
   fireRate: 2

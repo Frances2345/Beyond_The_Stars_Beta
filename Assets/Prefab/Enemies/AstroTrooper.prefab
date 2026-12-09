@@ -257,7 +257,7 @@ MonoBehaviour:
   technologyDropChance: 0.25
   moveSpeed: 70
   bulletSpeed: 45
-  fireRate: 0.9
+  fireRate: 0.6
   attackRange: 60
   WaitTime: 0.5
   spriteToRotate: {fileID: 1720103089067065782}
